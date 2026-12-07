@@ -1700,6 +1700,57 @@
     "install_bundle_files": 1
   },
   {
+    "slug": "scan-first-install-second",
+    "name": "Scan First, Install Second",
+    "goal": "never install an agent skill you have not scanned first",
+    "description": "About one in four agent skills ships with a security hole, and skills that run code are twice as likely to be risky — so scan a skill before you install it. The scan takes seconds and is the only thing standing between a useful skill and a malicious one; it pairs with checking how popular a skill is, but the scan is the part that cannot be skipped.",
+    "category": "Security",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Scan the skill with SkillSpector before installing it, read the verdict, and install it only if the scan says it is safe — or a human approved a warning. A skill that fails the scan never gets installed, no matter how useful it looks — at most 3 rounds, checked with `skillspector scan --no-llm --format json -- <skill>`.",
+    "check_command": "skillspector scan --no-llm --format json -- <skill>",
+    "exit_condition": "scan completes and the verdict is SAFE, or a CAUTION warning was explicitly approved by a human",
+    "exit_condition_type": "manual",
+    "exit_check_command": "skillspector scan --no-llm --format json -- <skill>",
+    "max_iterations": 3,
+    "first_step": "Run SkillSpector on the skill directory and read the verdict before installing anything.",
+    "steps": [
+      {
+        "name": "Scan the skill",
+        "prompt": "Run SkillSpector on the skill directory with static analysis only — no network and no credentials — and read the verdict: SAFE, CAUTION, or DO_NOT_INSTALL.",
+        "shell_check": "skillspector scan --no-llm --format json -- <skill>"
+      },
+      {
+        "name": "Read the verdict",
+        "prompt": "If the verdict is SAFE, the skill may be installed. If it is CAUTION, stop and get a human to approve the warning before installing. If it is DO_NOT_INSTALL, or the scan errors out, stop — the skill never gets installed, no matter how useful it looks.",
+        "shell_check": null
+      },
+      {
+        "name": "Install only a cleared skill",
+        "prompt": "Install the skill only after a SAFE verdict or an approved CAUTION, then confirm it loads.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [
+      "A DO_NOT_INSTALL verdict is a stop, not a retry — never re-run the scan hoping for a better answer.",
+      "A scan that errors out is a stop too — do not install a skill you could not scan."
+    ],
+    "examples": [],
+    "tags": [
+      "security",
+      "skills",
+      "scan"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
     "slug": "security-audit-weekly",
     "name": "Security Audit Weekly",
     "goal": "deliver a weekly npm audit summary with a remediation plan.",

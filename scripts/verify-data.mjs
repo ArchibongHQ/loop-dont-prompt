@@ -5,8 +5,9 @@
  * Usage: node scripts/verify-data.mjs [source-loops.json]
  *
  * Loads data/loops.json and asserts:
- *  1. Exactly 42 loops, unique slugs, and every loop has slug, name, goal,
- *     check (or an explicit null with a note), exit, and max (or an
+ *  1. Exactly 43 loops (42 from the source dataset plus locally authored
+ *     loops — see LOCAL_LOOPS), unique slugs, and every loop has slug, name,
+ *     goal, check (or an explicit null with a note), exit, and max (or an
  *     explicit null with a note).
  *  2. Factual fields match the source dataset exactly (slug, name, goal,
  *     check command, exit condition, exit check command, exit type,
@@ -80,9 +81,14 @@ if (!data || (sourcePresent && !source)) {
   process.exit(1);
 }
 
-// --- 1. Shape: 42 loops, unique slugs, required fields present. ---
+// --- 1. Shape: 43 loops, unique slugs, required fields present. ---
+// Locally authored loops (written for this directory, not present in the
+// source dataset) are listed here so the source cross-check in section 2
+// skips them instead of failing. Add a slug here only when the loop was
+// authored locally, never to excuse a source mismatch.
+const LOCAL_LOOPS = new Set(["scan-first-install-second"]);
 if (!Array.isArray(data)) fail("dataset is not a JSON array");
-if (data.length !== 42) fail(`dataset has ${data.length} loops, expected 42`);
+if (data.length !== 42 + LOCAL_LOOPS.size) fail(`dataset has ${data.length} loops, expected ${42 + LOCAL_LOOPS.size}`);
 
 const seenSlugs = new Set();
 for (const loop of data) {
@@ -141,6 +147,7 @@ const FACT_FIELDS = [
 for (const loop of data) {
   const src = bySlug.get(loop.slug);
   if (!src) {
+    if (LOCAL_LOOPS.has(loop.slug)) continue; // locally authored, no source row
     fail(`${loop.slug}: not present in source dataset`);
     continue;
   }

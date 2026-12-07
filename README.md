@@ -91,7 +91,7 @@ Watches the latest CI run on your branch. When it goes red, the loop reads the l
 
 ## Install bundles: loops that run themselves
 
-Nine of the 42 loops ship install bundles — hook configuration files plus scripts you drop at your project root so the loop runs when its event fires, with no prompt to paste at all. A commit hook fires on every commit, an edit hook after every batch of edits, a merge hook after every merge.
+Nine of the 43 loops ship install bundles — hook configuration files plus scripts you drop at your project root so the loop runs when its event fires, with no prompt to paste at all. A commit hook fires on every commit, an edit hook after every batch of edits, a merge hook after every merge.
 
 | Loop | Bundle files |
 | --- | ---: |
@@ -126,7 +126,7 @@ Each loop page also offers agent deeplinks that open the kickoff straight in you
 3. **Paste it into your agent.** The agent starts the first pass and keeps going from there. You watch the check, not the chat.
 4. **Install the files for hook loops.** Some loops run on an event — a commit, an edit, a merge — instead of by hand. Install their bundle files at your project root and restart your agent so it picks them up.
 
-## All 42 loops
+## All 43 loops
 
 Every loop in the directory, with the goal it chases and the round cap that stops it. Open any loop's detail page at `/loops/<slug>` on the running site for its full kickoff prompt, steps, guardrails, and install bundle where one exists.
 
@@ -168,6 +168,7 @@ Every loop in the directory, with the goal it chases and the round cap that stop
 | Pre-Commit Guard | block git commits when tests are failing. | No fixed cap |
 | Ralph Story Executor | every story in .ralph/prd.json has passes: true | 20 |
 | Reflexion Debug Loop | the failing test or repro passes | 8 |
+| Scan First, Install Second | never install an agent skill you have not scanned first | 3 |
 | Security Audit Weekly | deliver a weekly npm audit summary with a remediation plan. | No fixed cap |
 | Ship PR Until Green | PR is open with all CI checks passing | 10 |
 | Spec-First Ship | every requirement in spec.md is implemented and checked off | 15 |
@@ -194,7 +195,7 @@ npm start       # serve the production build
 npm run lint    # lint the codebase
 ```
 
-All 42 loops live in `data/loops.json`, served by the pages and by the API route at `/api/loops/published` — one source of truth, no duplication. Install bundles live under `public/install-bundles/`.
+All 43 loops live in `data/loops.json`, served by the pages and by the API route at `/api/loops/published` — one source of truth, no duplication. Install bundles live under `public/install-bundles/`.
 
 ## Fork this repo
 
