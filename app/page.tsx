@@ -341,7 +341,7 @@ export default function Home() {
       <section className="w-full border-t border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-20 text-left sm:px-8 lg:py-28">
           <h2 className="max-w-2xl text-4xl leading-tight font-semibold tracking-tight text-heading sm:text-5xl">
-            Stop prompting. Start looping.
+            Stop prompting. Start looping
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">
             Pick a loop for the job in front of you, copy its kickoff prompt,
