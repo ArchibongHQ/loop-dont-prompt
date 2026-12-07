@@ -3,7 +3,13 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { getAllLoops, getLoopBySlug, type Loop } from "@/lib/loops";
+import {
+  agentDisplayName,
+  getAllLoops,
+  getLoopBySlug,
+  triggerLabel,
+  type Loop,
+} from "@/lib/loops";
 import CopyButton from "@/components/CopyButton";
 
 /**
@@ -38,8 +44,8 @@ export async function generateMetadata({
   };
 }
 
-/** Human label for a loop's trigger, from its trigger config only. */
-function triggerLabel(loop: Loop): string {
+/** Fuller trigger label for the fact grid, from its trigger config only. */
+function triggerDetailLabel(loop: Loop): string {
   if (loop.trigger_type === "manual") return "Manual — start it by hand";
   if ("interval" in loop.trigger_config)
     return `Interval — every ${loop.trigger_config.interval}`;
@@ -87,13 +93,13 @@ export default async function LoopPage({
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <Link
             href="/"
-            className="text-base font-semibold tracking-tight text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center text-base font-semibold tracking-tight text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Loop, Don’t Prompt
           </Link>
           <Link
             href="/loops"
-            className="text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             All loops
           </Link>
@@ -107,7 +113,7 @@ export default async function LoopPage({
               {loop.category}
             </span>
             <span className="rounded-full border border-line px-3 py-1 font-mono text-xs text-body">
-              {loop.trigger_type}
+              {triggerLabel(loop)}
             </span>
           </p>
           <h1 className="mt-4 text-4xl leading-tight font-semibold tracking-tight text-heading sm:text-5xl">
@@ -133,7 +139,7 @@ export default async function LoopPage({
                   Trigger
                 </dt>
                 <dd className="mt-2 text-base leading-relaxed text-heading">
-                  {triggerLabel(loop)}
+                  {triggerDetailLabel(loop)}
                 </dd>
               </div>
               <div className="bg-card px-6 py-5">
@@ -187,9 +193,7 @@ export default async function LoopPage({
                   className="rounded-2xl border border-line bg-card p-6"
                 >
                   <h3 className="text-xl font-semibold text-heading">
-                    <span className="font-mono text-accent">
-                      {index + 1}.{" "}
-                    </span>
+                    <span className="font-mono text-accent">{index + 1}. </span>
                     {step.name}
                   </h3>
                   <p className="mt-2 text-base leading-relaxed text-body">
@@ -261,15 +265,15 @@ export default async function LoopPage({
               <CopyButton text={loop.kickoff_prompt} />
               <a
                 href={claudeLink}
-                className="inline-flex items-center rounded-full bg-accent px-4 py-2 text-sm font-semibold text-ink transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex items-center rounded-full bg-accent px-4 py-3 text-sm font-semibold text-ink transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Open in Claude Code
               </a>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-body">
-              The link fills the prompt box in Claude Code and sends
-              nothing until you press Enter. Copy the prompt instead to
-              use any other agent.
+              The link fills the prompt box in Claude Code and sends nothing
+              until you press Enter. Copy the prompt instead to use any other
+              agent.
             </p>
           </section>
 
@@ -280,8 +284,8 @@ export default async function LoopPage({
                 Install files
               </h2>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-body">
-                Download each file and place it at your project root,
-                keeping the folder it sits in.
+                Download each file and place it at your project root, keeping
+                the folder it sits in.
               </p>
               <ul className="mt-6 space-y-3">
                 {files.map((file) => (
@@ -312,7 +316,7 @@ export default async function LoopPage({
                       key={agent}
                       className="rounded-full border border-line bg-card px-5 py-2.5 font-mono text-base text-heading"
                     >
-                      {agent}
+                      {agentDisplayName(agent)}
                     </li>
                   ))}
                 </ul>
@@ -335,14 +339,13 @@ export default async function LoopPage({
           <p className="mt-12">
             <Link
               href="/loops"
-              className="text-base font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 items-center text-base font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Back to all loops
             </Link>
           </p>
         </div>
       </article>
-
     </main>
   );
 }

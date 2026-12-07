@@ -6,17 +6,11 @@ export type TriggerType = "manual" | "interval" | "event";
 
 /** Trigger configuration. Exactly one key is set per loop. */
 export type TriggerConfig =
-  | { type: "manual" }
-  | { interval: string }
-  | { event: string };
+  { type: "manual" } | { interval: string } | { event: string };
 
 /** What has to be true for the loop to stop. */
 export type ExitConditionType =
-  | "tests_pass"
-  | "lint_clean"
-  | "ci_green"
-  | "max_iterations"
-  | "manual";
+  "tests_pass" | "lint_clean" | "ci_green" | "max_iterations" | "manual";
 
 /** One step of a loop: a named action, the prompt to paste to the agent,
  * and the shell check that proves the step (null when the step has no
@@ -84,4 +78,41 @@ export function getAllLoops(): Loop[] {
 /** Find one loop by its slug, or null when there is no such loop. */
 export function getLoopBySlug(slug: string): Loop | null {
   return getAllLoops().find((loop) => loop.slug === slug) ?? null;
+}
+
+/**
+ * One display-name map for agent slugs, shared by the home page and
+ * the loop detail page so the same agent never reads two ways.
+ * Unknown slugs fall back to a title-cased slug, never a raw slug.
+ */
+export const AGENT_DISPLAY_NAMES: Record<string, string> = {
+  "claude-code": "Claude Code",
+  cursor: "Cursor",
+  codex: "Codex",
+  "gemini-cli": "Gemini CLI",
+  opencode: "OpenCode",
+  any: "Any agent",
+};
+
+export function agentDisplayName(slug: string): string {
+  const known = AGENT_DISPLAY_NAMES[slug];
+  if (known) return known;
+  return slug
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
+/** Human label for a loop's trigger, from its trigger config only. */
+export function triggerLabel(loop: Loop): string {
+  if (loop.trigger_type === "manual") return "Manual";
+  if ("interval" in loop.trigger_config)
+    return `Every ${loop.trigger_config.interval}`;
+  if ("event" in loop.trigger_config) {
+    const event = loop.trigger_config.event;
+    if (event === "file_edit") return "On file edit";
+    if (event === "git_merge") return "On merge";
+    return `On ${event}`;
+  }
+  return loop.trigger_type;
 }

@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-11 items-center px-1 py-2.5 text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {link.label}
                 </Link>

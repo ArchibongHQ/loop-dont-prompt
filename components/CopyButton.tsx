@@ -26,7 +26,7 @@ export default function CopyButton({ text }: { text: string }) {
       type="button"
       onClick={copy}
       aria-live="polite"
-      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent bg-transparent px-4 py-2 font-mono text-sm font-medium text-accent transition-opacity duration-200 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent bg-transparent px-4 py-3 font-mono text-sm font-medium text-accent transition-opacity duration-200 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {copied ? "Copied to clipboard" : "Copy kickoff prompt"}
     </button>

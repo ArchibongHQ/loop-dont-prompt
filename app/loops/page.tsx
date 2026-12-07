@@ -25,13 +25,13 @@ export default function LoopsPage() {
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <Link
             href="/"
-            className="text-base font-semibold tracking-tight text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center text-base font-semibold tracking-tight text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Loop, Don’t Prompt
           </Link>
           <Link
             href="/"
-            className="text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Back to home
           </Link>
@@ -47,9 +47,8 @@ export default function LoopsPage() {
             Find a loop for the job
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-body">
-            Search by name or goal, or narrow by trigger and category.
-            Each loop carries its goal and its check, so you know exactly
-            when it is done.
+            Search by name or goal, or narrow by trigger and category. Each loop
+            carries its goal and its check, so you know exactly when it is done.
           </p>
         </div>
       </section>
@@ -59,7 +58,6 @@ export default function LoopsPage() {
           <LoopBrowser loops={loops} categories={categories} />
         </div>
       </section>
-
     </main>
   );
 }

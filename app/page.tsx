@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAllLoops, getLoopBySlug } from "@/lib/loops";
+import { AGENT_DISPLAY_NAMES, getAllLoops, getLoopBySlug } from "@/lib/loops";
 import CopyButton from "@/components/CopyButton";
 import HeroPanel from "@/components/HeroPanel";
 import LoopCycle from "@/components/LoopCycle";
@@ -41,13 +41,7 @@ const HOW_IT_WORKS = [
   },
 ];
 
-const COMPATIBLE_AGENTS = [
-  "Claude Code",
-  "Cursor",
-  "Codex",
-  "Gemini CLI",
-  "OpenCode",
-];
+const COMPATIBLE_AGENTS = Object.values(AGENT_DISPLAY_NAMES);
 
 export default function Home() {
   const trending = getLoopBySlug("ship-pr-until-green");
@@ -96,7 +90,7 @@ export default function Home() {
           </p>
           <Link
             href="/loops"
-            className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-ink transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="rounded-full bg-accent px-4 py-3 text-sm font-semibold text-ink transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Browse all loops
           </Link>

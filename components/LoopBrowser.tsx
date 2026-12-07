@@ -3,20 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Loop } from "@/lib/loops";
-
-/** Human label for a loop's trigger, from its trigger config only. */
-function triggerLabel(loop: Loop): string {
-  if (loop.trigger_type === "manual") return "Manual";
-  if ("interval" in loop.trigger_config)
-    return `Every ${loop.trigger_config.interval}`;
-  if ("event" in loop.trigger_config) {
-    const event = loop.trigger_config.event;
-    if (event === "file_edit") return "On file edit";
-    if (event === "git_merge") return "On merge";
-    return `On ${event}`;
-  }
-  return loop.trigger_type;
-}
+import { triggerLabel } from "@/lib/loops";
 
 const TRIGGER_FILTERS = [
   { value: "all", label: "All triggers" },
@@ -74,7 +61,11 @@ export default function LoopBrowser({
           placeholder="Search by name or goal"
           className="mt-2 w-full rounded-xl border border-line bg-ink px-4 py-3 text-base text-heading placeholder:text-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         />
-        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter by trigger">
+        <div
+          className="mt-5 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter by trigger"
+        >
           {TRIGGER_FILTERS.map((option) => {
             const active = trigger === option.value;
             return (
@@ -83,7 +74,7 @@ export default function LoopBrowser({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setTrigger(option.value)}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`cursor-pointer rounded-full border px-4 py-3 text-sm font-medium transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   active
                     ? "border-accent bg-accent text-ink"
                     : "border-line bg-transparent text-heading"
@@ -94,12 +85,16 @@ export default function LoopBrowser({
             );
           })}
         </div>
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+        <div
+          className="mt-4 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter by category"
+        >
           <button
             type="button"
             aria-pressed={category === "all"}
             onClick={() => setCategory("all")}
-            className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`cursor-pointer rounded-full border px-4 py-3 text-sm font-medium transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               category === "all"
                 ? "border-accent bg-accent text-ink"
                 : "border-line bg-transparent text-heading"
@@ -115,7 +110,7 @@ export default function LoopBrowser({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(item)}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`cursor-pointer rounded-full border px-4 py-3 text-sm font-medium transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   active
                     ? "border-accent bg-accent text-ink"
                     : "border-line bg-transparent text-heading"
@@ -158,7 +153,7 @@ export default function LoopBrowser({
                     </dt>
                     <dd className="text-sm text-heading">
                       {loop.max_iterations === null
-                        ? (loop.max_iterations_note ?? "No fixed cap")
+                        ? "No fixed cap"
                         : loop.max_iterations}
                     </dd>
                   </div>
@@ -167,7 +162,7 @@ export default function LoopBrowser({
                       Check
                     </dt>
                     <dd className="font-mono text-sm break-words text-heading">
-                      {loop.check_command ?? loop.check_command_note ?? "See the loop for details."}
+                      {loop.check_command ?? "No single check — see steps"}
                     </dd>
                   </div>
                 </dl>
@@ -181,8 +176,8 @@ export default function LoopBrowser({
             No loops match that search
           </h2>
           <p className="mt-2 text-base leading-relaxed text-body">
-            Try a different word, or clear a filter to see the full
-            directory again.
+            Try a different word, or clear a filter to see the full directory
+            again.
           </p>
           <button
             type="button"
@@ -191,7 +186,7 @@ export default function LoopBrowser({
               setTrigger("all");
               setCategory("all");
             }}
-            className="mt-5 cursor-pointer rounded-full border border-accent bg-transparent px-4 py-2 text-sm font-medium text-accent transition-opacity duration-200 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-5 cursor-pointer rounded-full border border-accent bg-transparent px-4 py-3 text-sm font-medium text-accent transition-opacity duration-200 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Clear search and filters
           </button>
