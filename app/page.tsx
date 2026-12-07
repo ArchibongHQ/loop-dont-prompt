@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { AGENT_DISPLAY_NAMES, getAllLoops, getLoopBySlug } from "@/lib/loops";
+import { getAllLoops, getLoopBySlug } from "@/lib/loops";
+import { AGENT_DISPLAY_NAMES } from "@/lib/labels";
 import CopyButton from "@/components/CopyButton";
 import HeroPanel from "@/components/HeroPanel";
 import LoopCycle from "@/components/LoopCycle";

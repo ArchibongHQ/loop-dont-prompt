@@ -3,13 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import {
-  agentDisplayName,
-  getAllLoops,
-  getLoopBySlug,
-  triggerLabel,
-  type Loop,
-} from "@/lib/loops";
+import { getAllLoops, getLoopBySlug, type Loop } from "@/lib/loops";
+import { agentDisplayName, triggerLabel } from "@/lib/labels";
 import CopyButton from "@/components/CopyButton";
 
 /**

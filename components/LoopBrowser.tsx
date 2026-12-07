@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Loop } from "@/lib/loops";
-import { triggerLabel } from "@/lib/loops";
+import { triggerLabel } from "@/lib/labels";
 
 const TRIGGER_FILTERS = [
   { value: "all", label: "All triggers" },
