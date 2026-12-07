@@ -28,6 +28,10 @@
  * when the dataset lives elsewhere.
  *
  * Exit 0 only when every hard assertion passes.
+ *
+ * When the source file is absent (clean clone), the source cross-check
+ * (sections 2 and 3) is skipped with a printed warning and the internal
+ * assertions still run; exit 0 if those pass.
  */
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -59,8 +63,19 @@ function loadJson(path, label) {
 }
 
 const data = loadJson(dataPath, "dataset");
-const source = loadJson(sourcePath, "source dataset");
-if (!data || !source) {
+// A clean clone has no scratch source file: in that case skip the
+// source cross-check (sections 2 and 3) with a printed warning, but
+// still run every internal assertion. The cross-check still runs in
+// full whenever the source IS present. A source that IS present but
+// unreadable still fails closed, as before.
+const sourcePresent = existsSync(sourcePath);
+const source = sourcePresent ? loadJson(sourcePath, "source dataset") : null;
+if (!sourcePresent) {
+  const msg = `source cross-check skipped: ${sourcePath} not present`;
+  warn(msg);
+  console.log(`\nWARNING: ${msg}`);
+}
+if (!data || (sourcePresent && !source)) {
   console.error(`FAILURES:\n- ${failures.join("\n- ")}`);
   process.exit(1);
 }
@@ -115,7 +130,9 @@ for (const forbidden of ["jar" + "vis", "elo" + "rm"]) {
 }
 
 // --- 2. Factual fields match the source exactly. ---
-const bySlug = new Map(source.map((l) => [l.slug, l]));
+// (Skipped entirely when the source file is absent — see above.)
+const bySlug = new Map((source || []).map((l) => [l.slug, l]));
+if (source) {
 const FACT_FIELDS = [
   "slug", "name", "goal", "category", "trigger_type",
   "check_command", "exit_condition", "exit_condition_type",
@@ -160,8 +177,11 @@ for (const loop of data) {
   }
 }
 if (source.length !== 42) fail(`source has ${source.length} loops, expected 42`);
+}
 
 // --- 3. Rewritten prose is not verbatim from the source. ---
+// (Skipped entirely when the source file is absent — see above.)
+if (source) {
 /** True when the text is bare commands, not prose (every line a command). */
 const isCommandText = (text) =>
   typeof text === "string" &&
@@ -189,7 +209,9 @@ for (const loop of data) {
   (loop.examples || []).forEach((ex, i) => {
     checkRewritten(loop.slug, `example "${ex.title}" summary`, ex.summary, (src.examples || [])[i]?.summary);
   });
+  }
 }
+
 
 // --- 4. Install bundles present per loop (gaps are warnings). ---
 console.log("\nInstall bundles:");
