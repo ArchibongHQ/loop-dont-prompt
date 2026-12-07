@@ -53,9 +53,37 @@ function triggerDetailLabel(loop: Loop): string {
   return loop.trigger_type;
 }
 
-/** Every install-bundle file for this loop, as paths relative to the
- * bundle directory (files live under public/install-bundles/<slug>/). */
-function bundleFiles(slug: string): string[] {
+/** The first path segment of a served bundle file maps back to the
+ * dot-directory it belongs in inside the user's project. The host
+ * does not serve dot-directories (see bundleFiles below), so the
+ * files are stored without the leading dot and the page shows the
+ * real install path. */
+const DOT_DIRS: Record<string, string> = {
+  cursor: ".cursor",
+  claude: ".claude",
+  ralph: ".ralph",
+  loops: ".loops",
+};
+
+/** Where a bundle file belongs in the user's project, from its served
+ * path: the first segment gets its leading dot back. */
+function installPath(served: string): string {
+  const [first, ...rest] = served.split("/");
+  const dotted = DOT_DIRS[first] ?? first;
+  return [dotted, ...rest].join("/");
+}
+
+/** Every install-bundle file for this loop.
+ *
+ * Files live under public/install-bundles/<slug>/ and are served
+ * from there — but only from non-dot paths. The host does not serve
+ * dot-directories, so a file stored under `.cursor/` (or `.claude/`,
+ * `.ralph/`, `.loops/`) returned 404 live even though the detail
+ * page linked to it. The files are therefore stored with the leading
+ * dot stripped from each directory, and each entry carries both the
+ * served path (the link) and the install path (the label — where the
+ * file belongs in the user's project). */
+function bundleFiles(slug: string): { served: string; install: string }[] {
   const root = join(process.cwd(), "public", "install-bundles", slug);
   if (!existsSync(root)) return [];
   const found: string[] = [];
@@ -67,7 +95,9 @@ function bundleFiles(slug: string): string[] {
     }
   };
   walk(root, "");
-  return found.sort();
+  return found
+    .sort()
+    .map((served) => ({ served, install: installPath(served) }));
 }
 
 export default async function LoopPage({
@@ -279,18 +309,20 @@ export default async function LoopPage({
                 Install files
               </h2>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-body">
-                Download each file and place it at your project root, keeping
-                the folder it sits in.
+                Download each file and place it at your project root,
+                under the folder shown. The download link drops the
+                leading dot from the folder name; the folder shown is
+                where the file belongs.
               </p>
               <ul className="mt-6 space-y-3">
                 {files.map((file) => (
-                  <li key={file}>
+                  <li key={file.served}>
                     <a
-                      href={`/install-bundles/${loop.slug}/${file}`}
+                      href={`/install-bundles/${loop.slug}/${file.served}`}
                       download
                       className="block rounded-2xl border border-line bg-card px-6 py-4 font-mono text-sm break-words text-accent underline-offset-4 transition-opacity duration-200 hover:opacity-85 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      {file}
+                      {file.install}
                     </a>
                   </li>
                 ))}

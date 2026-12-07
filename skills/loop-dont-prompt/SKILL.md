@@ -48,7 +48,7 @@
 
 - Run `node scripts/verify-data.mjs` after the edit and fix every failure it reports.
 
-- Browse and detail pages regenerate from the data with no page edits needed. A loop with install bundles needs its files under `public/install-bundles/<slug>` and the matching `install_bundle_files` count.
+- Browse and detail pages regenerate from the data with no page edits needed. A loop with install bundles needs its files under `public/install-bundles/<slug>` and the matching `install_bundle_files` count. Bundle files must live under non-dot directories: the host does not serve dot-directories, so a file stored under `.cursor/` returns 404 live. Store it as `cursor/` and the detail page shows the dotted install path. The verify script fails any bundle file under a dot-directory.
 
 ## Design routing
 

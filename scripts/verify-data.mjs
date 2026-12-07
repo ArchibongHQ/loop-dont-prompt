@@ -23,6 +23,10 @@
  *  5. Install bundles: lists the files present per loop (gaps are
  *     reported as warnings, not failures — a bundle whose public
  *     endpoint could not be found is a recorded gap, not a data error).
+ *     One exception is a hard failure: a bundle file under a
+ *     dot-directory fails outright, because the host does not serve
+ *     dot-directories and the file would 404 live even though the
+ *     detail page links to it.
  *
  * The source path defaults to LOOPS_SOURCE, then to the verified download
  * used to build the dataset. It is a build-time input: pass it explicitly
@@ -240,6 +244,19 @@ for (const loop of data) {
   };
   walk(dir);
   files.sort();
+  // The host does not serve dot-directories: a bundle file stored
+  // under one would 404 live even though the detail page links to
+  // it. Any dot-leading path segment is a hard failure, not a
+  // warning — this is the regression guard for the install-bundle
+  // 404 fix.
+  for (const file of files) {
+    for (const segment of file.split("/")) {
+      if (segment.startsWith(".")) {
+        fail(`${loop.slug}: bundle file under a dot-directory: ${file}`);
+        break;
+      }
+    }
+  }
   const status = files.length === loop.install_bundle_files ? "ok" : "COUNT MISMATCH";
   if (files.length !== loop.install_bundle_files) {
     warn(`${loop.slug}: ${files.length} file(s) present, source lists ${loop.install_bundle_files}`);
