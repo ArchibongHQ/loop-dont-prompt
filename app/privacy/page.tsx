@@ -21,10 +21,10 @@ export default function PrivacyPage() {
     >
       <div className="space-y-10">
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             What we do not collect
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             There are no accounts on this site, so there is no name, email,
             or password to store. There is no analytics and no tracking
             script, so your visits, searches, and clicks are not recorded.
@@ -34,10 +34,10 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             The copy button runs in your browser
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             When you copy a kickoff prompt, the text moves from the page to
             your clipboard entirely inside your browser. No copy is sent to a
             server, logged, or stored anywhere. The same goes for searching
@@ -46,10 +46,10 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             Downloads, not uploads
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             Install files are downloaded to your machine. Nothing is
             uploaded from it: this site never asks for your files, your code,
             or access to your repositories.
@@ -57,10 +57,10 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             Links out
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             Some pages link to GitHub — to fork the repo, or to open a
             submission issue. GitHub has its own privacy policy, and it
             applies once you leave this site. What you do on GitHub is
@@ -69,10 +69,10 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             Changes to this policy
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             If this site ever starts collecting anything — for example, if
             accounts or analytics are added — this page will say so plainly
             before it happens. Version 1 collects nothing, and that is the

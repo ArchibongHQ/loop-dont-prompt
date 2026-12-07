@@ -16,7 +16,7 @@ export const metadata = {
 };
 
 const linkClass =
-  "font-medium text-[#F5B544] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B544]";
+  "font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export default function TermsPage() {
   return (
@@ -27,10 +27,10 @@ export default function TermsPage() {
     >
       <div className="space-y-10">
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             Provided as-is, without warranty
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             The loops, kickoff prompts, and install files on this site are
             provided as-is, without warranty of any kind. They may not fit
             your project, your agent, or your workflow, and they may stop
@@ -39,10 +39,10 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             You are responsible for your agent
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             A loop tells an agent to keep working until a check passes. That
             agent runs in your repos and your environments, editing your
             files and running your commands. Review what it does before you
@@ -53,10 +53,10 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             Submissions must be your own work to share
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             If you submit a loop through the{" "}
             <Link href="/submit" className={linkClass}>
               submit form
@@ -69,10 +69,10 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             Content may be removed
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             Submissions are reviewed before publication. Misleading, harmful,
             or spam content may be removed, and published content may be
             taken down if it turns out to be any of those things. The goal is
@@ -82,10 +82,10 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             Changes to these terms
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             These terms may change as the site grows. The version on this
             page is the one in force. Continued use of the site after a
             change means you accept the updated terms.

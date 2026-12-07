@@ -26,9 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {children}
-        <footer className="w-full border-t border-[#2E2820] bg-[#0B0A08] font-sans">
+        <footer className="w-full border-t border-line bg-ink font-sans">
           <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-6 sm:px-8">
-            <p className="text-sm text-[#A89F8A]">Loop, Don&rsquo;t Prompt</p>
+            <p className="text-sm text-dim">Loop, Don&rsquo;t Prompt</p>
             <nav
               aria-label="Site"
               className="flex flex-wrap items-center gap-x-5 gap-y-2"
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-medium text-[#F5B544] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B544]"
+                  className="text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {link.label}
                 </Link>

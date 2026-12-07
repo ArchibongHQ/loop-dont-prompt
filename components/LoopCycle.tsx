@@ -73,10 +73,10 @@ export default function LoopCycle() {
     <div ref={ref} className="w-full">
       <div
         aria-hidden="true"
-        className="mb-8 h-1 w-full overflow-hidden rounded-full bg-[#2E2820]"
+        className="mb-8 h-1 w-full overflow-hidden rounded-full bg-line"
       >
         <div
-          className="h-full rounded-full bg-[#F5B544] transition-transform duration-300 ease-out motion-reduce:transition-none"
+          className="h-full rounded-full bg-accent transition-transform duration-300 ease-out motion-reduce:transition-none"
           style={{
             transform: `scaleX(${reduced ? 1 : (active + 1) / PASSES.length})`,
             transformOrigin: "left center",
@@ -92,28 +92,28 @@ export default function LoopCycle() {
               key={pass.name}
               className={`rounded-2xl border p-5 transition-opacity duration-300 motion-reduce:transition-none ${
                 isActive
-                  ? "border-[#F5B544] bg-[#1C1812] opacity-100"
-                  : "border-[#2E2820] bg-[#14110D] opacity-60"
+                  ? "border-accent bg-raised opacity-100"
+                  : "border-line bg-card opacity-60"
               }`}
             >
-              <p className="font-mono text-xs tracking-widest text-[#A89F8A] uppercase">
+              <p className="font-mono text-xs tracking-widest text-dim uppercase">
                 Pass {index + 1}
               </p>
               <p
                 className={`mt-2 text-xl font-semibold ${
-                  isCurrent ? "text-[#F5B544]" : "text-[#F6F3EC]"
+                  isCurrent ? "text-accent" : "text-heading"
                 }`}
               >
                 {pass.name}
               </p>
-              <p className="mt-2 text-base leading-relaxed text-[#C4BCA9]">
+              <p className="mt-2 text-base leading-relaxed text-body">
                 {pass.text}
               </p>
             </li>
           );
         })}
       </ol>
-      <p className="mt-6 font-mono text-sm text-[#A89F8A]">
+      <p className="mt-6 font-mono text-sm text-dim">
         Scroll to run the loop. Each pass ends at a check, and the check
         decides the next pass.
       </p>
