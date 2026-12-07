@@ -357,7 +357,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Close: the one action, repeated once. */}
+      {/* Close: the one action, repeated once, then a quiet footer. */}
       <section className="w-full border-t border-[#2E2820]">
         <div className="mx-auto w-full max-w-6xl px-5 py-20 text-left sm:px-8 lg:py-28">
           <Reveal>
@@ -380,6 +380,17 @@ export default function Home() {
         </div>
       </section>
 
+      <footer className="w-full border-t border-[#2E2820]">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 sm:px-8">
+          <p className="text-sm text-[#A89F8A]">Loop, Don’t Prompt</p>
+          <Link
+            href="/loops"
+            className="text-sm font-medium text-[#F5B544] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B544]"
+          >
+            Browse all loops
+          </Link>
+        </div>
+      </footer>
     </main>
   );
 }
