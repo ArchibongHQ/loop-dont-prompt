@@ -3,18 +3,21 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Hero panel: a terminal that shows a real loop from the dataset. Its two
- * planes move at different rates as the visitor scrolls, so the panel has
- * depth: the glow drifts slowly, the terminal a little faster. Transform
- * only, and frozen entirely under reduced motion.
+ * Hero panel: a terminal that shows a real loop from the dataset. Only
+ * the decorative glow drifts as the visitor scrolls; the panel itself
+ * never moves, because parallax on a text-bearing panel is banned.
+ * Transform only, and frozen entirely under reduced motion.
  */
 export default function HeroPanel({
   lines,
 }: {
-  lines: { label: string; value: string; tone: "dim" | "ink" | "accent" | "green" }[];
+  lines: {
+    label: string;
+    value: string;
+    tone: "dim" | "ink" | "accent" | "green";
+  }[];
 }) {
   const glowRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -27,9 +30,6 @@ export default function HeroPanel({
         const y = window.scrollY;
         if (glowRef.current) {
           glowRef.current.style.transform = `translateY(${y * 0.12}px)`;
-        }
-        if (panelRef.current) {
-          panelRef.current.style.transform = `translateY(${y * -0.05}px)`;
         }
       });
     };
@@ -52,17 +52,12 @@ export default function HeroPanel({
         aria-hidden="true"
         className="absolute -top-10 right-0 h-56 w-56 rounded-full bg-accent opacity-10 blur-3xl motion-reduce:hidden"
       />
-      <div
-        ref={panelRef}
-        className="relative w-full overflow-hidden rounded-2xl border border-line bg-card shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]"
-      >
+      <div className="relative w-full overflow-hidden rounded-2xl border border-line bg-card shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]">
         <div className="flex items-center gap-2 border-b border-line px-4 py-3">
           <span aria-hidden="true" className="h-3 w-3 rounded-full bg-red" />
           <span aria-hidden="true" className="h-3 w-3 rounded-full bg-accent" />
           <span aria-hidden="true" className="h-3 w-3 rounded-full bg-ok" />
-          <span className="ml-2 font-mono text-xs text-dim">
-            loop run
-          </span>
+          <span className="ml-2 font-mono text-xs text-dim">loop run</span>
         </div>
         <dl className="space-y-3 px-4 py-5 font-mono text-sm leading-relaxed sm:px-5 sm:text-base">
           {lines.map((line) => (

@@ -73,7 +73,11 @@ export default function Home() {
               : String(trending.max_iterations),
           tone: "ink" as const,
         },
-        { label: "exit:", value: trending.exit_condition, tone: "ink" as const },
+        {
+          label: "exit:",
+          value: trending.exit_condition,
+          tone: "ink" as const,
+        },
         {
           label: "status:",
           value: "looping until green",
@@ -113,10 +117,9 @@ export default function Home() {
               Stop prompting. Start looping.
             </p>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">
-              A loop names a goal, a check, and the condition that ends it,
-              then keeps prompting the agent until the work is actually done.
-              Browse the directory, copy a kickoff prompt, and let the loop
-              run.
+              A loop names a goal, a check, and the condition that ends it, then
+              keeps prompting the agent until the work is actually done. Browse
+              the directory, copy a kickoff prompt, and let the loop run.
             </p>
             <div className="mt-8">
               <Link
@@ -136,48 +139,40 @@ export default function Home() {
       {/* Act 2, tension and turn: a prompt ends once, a loop keeps going. */}
       <section className="w-full border-t border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-          <Reveal>
-            <h2 className="max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-heading sm:text-4xl">
-              A prompt asks once. A loop finishes the job.
-            </h2>
-          </Reveal>
+          <h2 className="max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-heading sm:text-4xl">
+            A prompt asks once. A loop finishes the job.
+          </h2>
           <div className="mt-10 grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
-            <Reveal>
-              <article className="h-full rounded-2xl border border-line bg-card p-6 sm:p-8">
-                <p className="font-mono text-xs tracking-widest text-dim uppercase">
-                  The prompt
-                </p>
-                <h3 className="mt-3 text-2xl font-semibold text-heading">
-                  One shot, then you start over
-                </h3>
-                <p className="mt-3 text-lg leading-relaxed text-body">
-                  A prompt is a one-shot instruction. You ask once, the agent
-                  answers once, and when the result is wrong you write a new
-                  prompt and begin again from the top.
-                </p>
-              </article>
-            </Reveal>
-            <Reveal delayMs={120}>
-              <article className="h-full rounded-2xl border border-accent bg-raised p-6 sm:p-8">
-                <p className="font-mono text-xs tracking-widest text-accent uppercase">
-                  The loop
-                </p>
-                <h3 className="mt-3 text-2xl font-semibold text-heading">
-                  It keeps going until the goal is met
-                </h3>
-                <p className="mt-3 text-lg leading-relaxed text-body">
-                  A loop keeps prompting the agent until the goal is met.
-                  Between passes sit feedback gates: the check output decides
-                  what happens next, and the loop only stops when the exit
-                  condition passes or the round limit is reached.
-                </p>
-              </article>
-            </Reveal>
+            <article className="h-full rounded-2xl border border-line bg-card p-6 sm:p-8">
+              <p className="font-mono text-xs tracking-widest text-dim uppercase">
+                The prompt
+              </p>
+              <h3 className="mt-3 text-2xl font-semibold text-heading">
+                One shot, then you start over
+              </h3>
+              <p className="mt-3 text-lg leading-relaxed text-body">
+                A prompt is a one-shot instruction. You ask once, the agent
+                answers once, and when the result is wrong you write a new
+                prompt and begin again from the top.
+              </p>
+            </article>
+            <article className="h-full rounded-2xl border border-accent bg-raised p-6 sm:p-8">
+              <p className="font-mono text-xs tracking-widest text-accent uppercase">
+                The loop
+              </p>
+              <h3 className="mt-3 text-2xl font-semibold text-heading">
+                It keeps going until the goal is met
+              </h3>
+              <p className="mt-3 text-lg leading-relaxed text-body">
+                A loop keeps prompting the agent until the goal is met. Between
+                passes sit feedback gates: the check output decides what happens
+                next, and the loop only stops when the exit condition passes or
+                the round limit is reached.
+              </p>
+            </article>
           </div>
           <div className="mt-12">
-            <Reveal>
-              <LoopCycle />
-            </Reveal>
+            <LoopCycle />
           </div>
         </div>
       </section>
@@ -186,69 +181,65 @@ export default function Home() {
       {trending ? (
         <section className="w-full border-t border-line">
           <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-            <Reveal>
-              <p className="font-mono text-xs tracking-widest text-accent uppercase">
-                Trending loop
-              </p>
-              <h2 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-heading sm:text-4xl">
-                {trending.name}
-              </h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-body">
-                {trending.description}
-              </p>
-            </Reveal>
-            <Reveal delayMs={120}>
-              <div className="mt-8 w-full overflow-hidden rounded-2xl border border-line bg-card">
-                <dl className="grid w-full grid-cols-1 gap-px bg-line sm:grid-cols-2">
-                  <div className="bg-card px-6 py-5">
-                    <dt className="font-mono text-xs tracking-widest text-dim uppercase">
-                      Goal
-                    </dt>
-                    <dd className="mt-2 text-base leading-relaxed text-heading">
-                      {trending.goal}
-                    </dd>
-                  </div>
-                  <div className="bg-card px-6 py-5">
-                    <dt className="font-mono text-xs tracking-widest text-dim uppercase">
-                      Check
-                    </dt>
-                    <dd className="mt-2 font-mono text-base break-words text-heading">
-                      {trending.check_command ?? "See the loop for details."}
-                    </dd>
-                  </div>
-                  <div className="bg-card px-6 py-5">
-                    <dt className="font-mono text-xs tracking-widest text-dim uppercase">
-                      Max rounds
-                    </dt>
-                    <dd className="mt-2 text-base leading-relaxed text-heading">
-                      {trending.max_iterations === null
-                        ? "No fixed cap"
-                        : trending.max_iterations}
-                    </dd>
-                  </div>
-                  <div className="bg-card px-6 py-5">
-                    <dt className="font-mono text-xs tracking-widest text-dim uppercase">
-                      Exit condition
-                    </dt>
-                    <dd className="mt-2 text-base leading-relaxed text-heading">
-                      {trending.exit_condition}
-                    </dd>
-                  </div>
-                </dl>
-                <div className="border-t border-line px-6 py-5">
-                  <p className="font-mono text-xs tracking-widest text-dim uppercase">
-                    Step 1: {trending.steps[0]?.name ?? "Start the loop"}
-                  </p>
-                  <p className="mt-2 max-w-2xl text-base leading-relaxed text-body">
-                    {trending.steps[0]?.prompt ??
-                      "Open the loop to see its first step."}
-                  </p>
-                  <div className="mt-5">
-                    <CopyButton text={trending.kickoff_prompt} />
-                  </div>
+            <p className="font-mono text-xs tracking-widest text-accent uppercase">
+              Trending loop
+            </p>
+            <h2 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-heading sm:text-4xl">
+              {trending.name}
+            </h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-body">
+              {trending.description}
+            </p>
+            <div className="mt-8 w-full overflow-hidden rounded-2xl border border-line bg-card">
+              <dl className="grid w-full grid-cols-1 gap-px bg-line sm:grid-cols-2">
+                <div className="bg-card px-6 py-5">
+                  <dt className="font-mono text-xs tracking-widest text-dim uppercase">
+                    Goal
+                  </dt>
+                  <dd className="mt-2 text-base leading-relaxed text-heading">
+                    {trending.goal}
+                  </dd>
+                </div>
+                <div className="bg-card px-6 py-5">
+                  <dt className="font-mono text-xs tracking-widest text-dim uppercase">
+                    Check
+                  </dt>
+                  <dd className="mt-2 font-mono text-base break-words text-heading">
+                    {trending.check_command ?? "See the loop for details."}
+                  </dd>
+                </div>
+                <div className="bg-card px-6 py-5">
+                  <dt className="font-mono text-xs tracking-widest text-dim uppercase">
+                    Max rounds
+                  </dt>
+                  <dd className="mt-2 text-base leading-relaxed text-heading">
+                    {trending.max_iterations === null
+                      ? "No fixed cap"
+                      : trending.max_iterations}
+                  </dd>
+                </div>
+                <div className="bg-card px-6 py-5">
+                  <dt className="font-mono text-xs tracking-widest text-dim uppercase">
+                    Exit condition
+                  </dt>
+                  <dd className="mt-2 text-base leading-relaxed text-heading">
+                    {trending.exit_condition}
+                  </dd>
+                </div>
+              </dl>
+              <div className="border-t border-line px-6 py-5">
+                <p className="font-mono text-xs tracking-widest text-dim uppercase">
+                  Step 1: {trending.steps[0]?.name ?? "Start the loop"}
+                </p>
+                <p className="mt-2 max-w-2xl text-base leading-relaxed text-body">
+                  {trending.steps[0]?.prompt ??
+                    "Open the loop to see its first step."}
+                </p>
+                <div className="mt-5">
+                  <CopyButton text={trending.kickoff_prompt} />
                 </div>
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
       ) : null}
@@ -256,46 +247,45 @@ export default function Home() {
       {/* Act 4, range: featured loops, rendered from the data. */}
       <section className="w-full border-t border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-          <Reveal>
-            <h2 className="text-3xl leading-tight font-semibold tracking-tight text-heading sm:text-4xl">
-              Featured loops
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-body">
-              Four loops to start with. Each one carries its goal and its
-              check, so you know exactly when it is done.
-            </p>
-          </Reveal>
+          <h2 className="text-3xl leading-tight font-semibold tracking-tight text-heading sm:text-4xl">
+            Featured loops
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-body">
+            Four loops to start with. Each one carries its goal and its check,
+            so you know exactly when it is done.
+          </p>
           <div className="mt-10 grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
-            {featured.map((loop, index) => (
-              <Reveal key={loop.slug} delayMs={index * 80}>
-                <article className="flex h-full flex-col rounded-2xl border border-line bg-card p-6">
-                  <h3 className="text-xl font-semibold text-heading">
-                    {loop.name}
-                  </h3>
-                  <p className="mt-2 flex-1 text-base leading-relaxed text-body">
-                    {loop.description}
-                  </p>
-                  <dl className="mt-5 space-y-2 border-t border-line pt-4">
-                    <div className="flex flex-wrap gap-x-3">
-                      <dt className="font-mono text-xs tracking-widest text-dim uppercase">
-                        Goal
-                      </dt>
-                      <dd className="text-sm text-heading">{loop.goal}</dd>
-                    </div>
-                    <div className="flex flex-wrap gap-x-3">
-                      <dt className="font-mono text-xs tracking-widest text-dim uppercase">
-                        Check
-                      </dt>
-                      <dd className="font-mono text-sm break-words text-heading">
-                        {loop.check_command ?? "See the loop for details."}
-                      </dd>
-                    </div>
-                  </dl>
-                  <div className="mt-5">
-                    <CopyButton text={loop.kickoff_prompt} />
+            {featured.map((loop) => (
+              <article
+                key={loop.slug}
+                className="flex h-full flex-col rounded-2xl border border-line bg-card p-6"
+              >
+                <h3 className="text-xl font-semibold text-heading">
+                  {loop.name}
+                </h3>
+                <p className="mt-2 flex-1 text-base leading-relaxed text-body">
+                  {loop.description}
+                </p>
+                <dl className="mt-5 space-y-2 border-t border-line pt-4">
+                  <div className="flex flex-wrap gap-x-3">
+                    <dt className="font-mono text-xs tracking-widest text-dim uppercase">
+                      Goal
+                    </dt>
+                    <dd className="text-sm text-heading">{loop.goal}</dd>
                   </div>
-                </article>
-              </Reveal>
+                  <div className="flex flex-wrap gap-x-3">
+                    <dt className="font-mono text-xs tracking-widest text-dim uppercase">
+                      Check
+                    </dt>
+                    <dd className="font-mono text-sm break-words text-heading">
+                      {loop.check_command ?? "See the loop for details."}
+                    </dd>
+                  </div>
+                </dl>
+                <div className="mt-5">
+                  <CopyButton text={loop.kickoff_prompt} />
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -304,26 +294,25 @@ export default function Home() {
       {/* How it works: four steps, left aligned, one after the other. */}
       <section className="w-full border-t border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-          <Reveal>
-            <h2 className="text-3xl leading-tight font-semibold tracking-tight text-heading sm:text-4xl">
-              How it works
-            </h2>
-          </Reveal>
+          <h2 className="text-3xl leading-tight font-semibold tracking-tight text-heading sm:text-4xl">
+            How it works
+          </h2>
           <ol className="mt-10 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_WORKS.map((item, index) => (
-              <Reveal key={item.name} delayMs={index * 80}>
-                <li className="h-full rounded-2xl border border-line bg-card p-6">
-                  <p className="font-mono text-2xl font-semibold text-accent">
-                    {item.step}
-                  </p>
-                  <h3 className="mt-3 text-xl font-semibold text-heading">
-                    {item.name}
-                  </h3>
-                  <p className="mt-2 text-base leading-relaxed text-body">
-                    {item.text}
-                  </p>
-                </li>
-              </Reveal>
+            {HOW_IT_WORKS.map((item) => (
+              <li
+                key={item.name}
+                className="h-full rounded-2xl border border-line bg-card p-6"
+              >
+                <p className="font-mono text-2xl font-semibold text-accent">
+                  {item.step}
+                </p>
+                <h3 className="mt-3 text-xl font-semibold text-heading">
+                  {item.name}
+                </h3>
+                <p className="mt-2 text-base leading-relaxed text-body">
+                  {item.text}
+                </p>
+              </li>
             ))}
           </ol>
         </div>
@@ -332,54 +321,47 @@ export default function Home() {
       {/* Compatible agents. */}
       <section className="w-full border-t border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-          <Reveal>
-            <h2 className="text-3xl leading-tight font-semibold tracking-tight text-heading sm:text-4xl">
-              Works with your agent
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-body">
-              A loop is plain text: a goal, a check, and an exit condition.
-              Paste the kickoff prompt into any of these agents and the loop
-              runs the same way.
-            </p>
-          </Reveal>
-          <Reveal delayMs={120}>
-            <ul className="mt-8 flex w-full flex-wrap gap-3">
-              {COMPATIBLE_AGENTS.map((agent) => (
-                <li
-                  key={agent}
-                  className="rounded-full border border-line bg-card px-5 py-2.5 font-mono text-base text-heading"
-                >
-                  {agent}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <h2 className="text-3xl leading-tight font-semibold tracking-tight text-heading sm:text-4xl">
+            Works with your agent
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-body">
+            A loop is plain text: a goal, a check, and an exit condition. Paste
+            the kickoff prompt into any of these agents and the loop runs the
+            same way.
+          </p>
+          <ul className="mt-8 flex w-full flex-wrap gap-3">
+            {COMPATIBLE_AGENTS.map((agent) => (
+              <li
+                key={agent}
+                className="rounded-full border border-line bg-card px-5 py-2.5 font-mono text-base text-heading"
+              >
+                {agent}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* Close: the one action, repeated once, then a quiet footer. */}
       <section className="w-full border-t border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-20 text-left sm:px-8 lg:py-28">
-          <Reveal>
-            <h2 className="max-w-2xl text-4xl leading-tight font-semibold tracking-tight text-heading sm:text-5xl">
-              Stop prompting. Start looping.
-            </h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">
-              Pick a loop for the job in front of you, copy its kickoff
-              prompt, and let the agent work until the check passes.
-            </p>
-            <div className="mt-8">
-              <Link
-                href="/loops"
-                className="inline-block rounded-full bg-accent px-6 py-3 text-base font-semibold text-ink transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                Browse all loops
-              </Link>
-            </div>
-          </Reveal>
+          <h2 className="max-w-2xl text-4xl leading-tight font-semibold tracking-tight text-heading sm:text-5xl">
+            Stop prompting. Start looping.
+          </h2>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">
+            Pick a loop for the job in front of you, copy its kickoff prompt,
+            and let the agent work until the check passes.
+          </p>
+          <div className="mt-8">
+            <Link
+              href="/loops"
+              className="inline-block rounded-full bg-accent px-6 py-3 text-base font-semibold text-ink transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Browse all loops
+            </Link>
+          </div>
         </div>
       </section>
-
     </main>
   );
 }
