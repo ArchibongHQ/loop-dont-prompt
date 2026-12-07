@@ -2,7 +2,7 @@
 
 ## What this site is
 
-- Build, run, verify and extend a public directory of 42 agent loops, reusable goal-driven workflows that run a check command until an exit condition passes instead of re-prompting.
+- Build, run, verify and extend a public directory of 68 agent loops, reusable goal-driven workflows that run a check command until an exit condition passes instead of re-prompting.
 
 - The site is Next.js 16 App Router with React 19 and Tailwind CSS 4, written in TypeScript on Node 24.
 
@@ -24,13 +24,13 @@
 
 - Build with `npm run build` and lint with `npm run lint`. Both must exit 0 before a change is done.
 
-- Check the dataset with `node scripts/verify-data.mjs`. It exits 0 only when all 42 loops pass the shape, factual-field, rewritten-prose and forbidden-name assertions, and it lists install-bundle coverage per loop.
+- Check the dataset with `node scripts/verify-data.mjs`. It exits 0 only when all 68 loops pass the shape, factual-field, rewritten-prose and forbidden-name assertions, and it lists install-bundle coverage per loop.
 
 - The verify script compares the dataset against the private source dataset by default, so pass an explicit source path when the dataset lives elsewhere.
 
 - On this VM, public fetches need the proxy relay set before npm commands. Export `https_proxy` and `http_proxy` to `http://127.0.0.1:18080`, with the same values in uppercase.
 
-- Confirm all 42 slugs resolve by running the build and checking the detail route for each slug, or by running the verify script, which asserts 42 unique slugs.
+- Confirm all 68 slugs resolve by running the build and checking the detail route for each slug, or by running the verify script, which asserts 68 unique slugs.
 
 ## Add a loop
 
