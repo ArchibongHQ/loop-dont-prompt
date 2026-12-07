@@ -28,7 +28,8 @@ export default function Reveal({
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onChange = () => setReduced(media.matches);
     media.addEventListener("change", onChange);
-    if (media.matches) return () => media.removeEventListener("change", onChange);
+    if (media.matches)
+      return () => media.removeEventListener("change", onChange);
     const el = ref.current;
     if (!el) return () => media.removeEventListener("change", onChange);
     const observer = new IntersectionObserver(
@@ -53,10 +54,8 @@ export default function Reveal({
       ref={ref}
       style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
       className={`${className} ${
-        hidden
-          ? "translate-y-6 opacity-0"
-          : "translate-y-0 opacity-100"
-      } transition-transform transition-opacity duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none`}
+        hidden ? "translate-y-6 opacity-0" : "translate-y-0 opacity-100"
+      } transition-transform transition-opacity duration-300 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none`}
     >
       {children}
     </div>

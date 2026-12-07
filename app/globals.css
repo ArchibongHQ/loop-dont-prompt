@@ -1,26 +1,38 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * One token system. Palette: warm near-black ink, one house-amber
+ * accent (#FFB800), green for a passing status only, red for the
+ * terminal dot only. No hex literal lives in any component: every
+ * colour below is a @theme token (bg-ink, text-heading, text-body,
+ * text-dim, bg-card, bg-raised, border-line, bg-accent, text-accent,
+ * border-accent, outline-accent, text-ok, bg-ok, bg-red).
+ *
+ * Netlify badge fallback: the hosting badge is a fixed 194x64 frame
+ * at the bottom-right that no code in this repo can remove. The body
+ * keeps 96px of clear space below the footer so the badge never
+ * covers page content at the bottom of any page. The real fix is the
+ * Netlify dashboard toggle (Site settings, deploy badge off).
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ink: #0b0a08;
+  --color-card: #14110d;
+  --color-raised: #1c1812;
+  --color-line: #2e2820;
+  --color-heading: #f6f3ec;
+  --color-body: #c4bca9;
+  --color-dim: #a89f8a;
+  --color-accent: #ffb800;
+  --color-ok: #7ed491;
+  --color-red: #f08a80;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-heading);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: 96px;
 }

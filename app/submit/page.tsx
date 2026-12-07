@@ -13,11 +13,11 @@ const REPO_ISSUES_NEW =
   "https://github.com/ArchibongHQ/loop-dont-prompt/issues/new";
 
 const inputClass =
-  "w-full rounded-lg border border-[#2E2820] bg-[#14110D] px-4 py-3 text-base text-[#F6F3EC] placeholder:text-[#A89F8A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B544]";
+  "w-full rounded-lg border border-line bg-card px-4 py-3 text-base text-heading placeholder:text-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-const labelClass = "mb-2 block text-sm font-medium text-[#F6F3EC]";
+const labelClass = "mb-2 block text-sm font-medium text-heading";
 
-const fieldHintClass = "mt-2 text-sm leading-relaxed text-[#A89F8A]";
+const fieldHintClass = "mt-2 text-sm leading-relaxed text-dim";
 
 export default function SubmitPage() {
   const [name, setName] = useState("");
@@ -191,11 +191,11 @@ export default function SubmitPage() {
 
         <button
           type="submit"
-          className="inline-flex cursor-pointer items-center rounded-full bg-[#F5B544] px-6 py-3 text-base font-semibold text-[#0B0A08] transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B544]"
+          className="inline-flex cursor-pointer items-center rounded-full bg-accent px-6 py-3 text-base font-semibold text-ink transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           Open as a GitHub issue
         </button>
-        <p className="text-sm leading-relaxed text-[#A89F8A]">
+        <p className="text-sm leading-relaxed text-dim">
           This opens a pre-filled issue on GitHub in a new tab. Nothing is
           sent from this page itself — no account here, no backend, no data
           stored. Submissions are reviewed before publication, so a loop

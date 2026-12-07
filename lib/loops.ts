@@ -6,17 +6,11 @@ export type TriggerType = "manual" | "interval" | "event";
 
 /** Trigger configuration. Exactly one key is set per loop. */
 export type TriggerConfig =
-  | { type: "manual" }
-  | { interval: string }
-  | { event: string };
+  { type: "manual" } | { interval: string } | { event: string };
 
 /** What has to be true for the loop to stop. */
 export type ExitConditionType =
-  | "tests_pass"
-  | "lint_clean"
-  | "ci_green"
-  | "max_iterations"
-  | "manual";
+  "tests_pass" | "lint_clean" | "ci_green" | "max_iterations" | "manual";
 
 /** One step of a loop: a named action, the prompt to paste to the agent,
  * and the shell check that proves the step (null when the step has no

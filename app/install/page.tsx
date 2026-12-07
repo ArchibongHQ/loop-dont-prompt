@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 const linkClass =
-  "font-medium text-[#F5B544] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B544]";
+  "font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const steps = [
   {
@@ -47,28 +47,28 @@ export default function InstallPage() {
     >
       <div className="space-y-12">
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             Use a loop in your own agent
           </h2>
           <ol className="mt-6 space-y-4">
             {steps.map((item) => (
               <li
                 key={item.step}
-                className="flex gap-4 rounded-2xl border border-[#2E2820] p-6"
+                className="flex gap-4 rounded-2xl border border-line p-6"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F5B544] font-mono text-sm text-[#F5B544]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent font-mono text-sm text-accent">
                   {item.step}
                 </span>
                 <div>
-                  <p className="font-semibold text-[#F6F3EC]">{item.name}</p>
-                  <p className="mt-1 leading-relaxed text-[#C4BCA9]">
+                  <p className="font-semibold text-heading">{item.name}</p>
+                  <p className="mt-1 leading-relaxed text-body">
                     {item.text}
                   </p>
                 </div>
               </li>
             ))}
           </ol>
-          <p className="mt-6 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-6 leading-relaxed text-body">
             Loops work with any agent that takes a prompt and runs shell
             commands — Claude Code, Cursor, Codex, Gemini CLI, OpenCode, and
             the rest.{" "}
@@ -80,22 +80,22 @@ export default function InstallPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#F6F3EC]">
+          <h2 className="text-2xl font-semibold tracking-tight text-heading">
             Fork this repo
           </h2>
-          <p className="mt-4 leading-relaxed text-[#C4BCA9]">
+          <p className="mt-4 leading-relaxed text-body">
             This site is open source. Fork it, run it locally, and send
             improvements back as a pull request — new loops, better copy, or
             fixes to the pages.
           </p>
           <ol className="mt-6 space-y-4">
-            <li className="flex gap-4 rounded-2xl border border-[#2E2820] p-6">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F5B544] font-mono text-sm text-[#F5B544]">
+            <li className="flex gap-4 rounded-2xl border border-line p-6">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent font-mono text-sm text-accent">
                 1
               </span>
               <div>
-                <p className="font-semibold text-[#F6F3EC]">Fork the repo</p>
-                <p className="mt-1 leading-relaxed text-[#C4BCA9]">
+                <p className="font-semibold text-heading">Fork the repo</p>
+                <p className="mt-1 leading-relaxed text-body">
                   <a
                     href="https://github.com/ArchibongHQ/loop-dont-prompt/fork"
                     target="_blank"
@@ -108,33 +108,33 @@ export default function InstallPage() {
                 </p>
               </div>
             </li>
-            <li className="flex gap-4 rounded-2xl border border-[#2E2820] p-6">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F5B544] font-mono text-sm text-[#F5B544]">
+            <li className="flex gap-4 rounded-2xl border border-line p-6">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent font-mono text-sm text-accent">
                 2
               </span>
               <div>
-                <p className="font-semibold text-[#F6F3EC]">
+                <p className="font-semibold text-heading">
                   Clone it and run it
                 </p>
-                <pre className="mt-3 overflow-x-auto rounded-xl border border-[#2E2820] bg-[#14110D] p-4 font-mono text-sm leading-relaxed text-[#F6F3EC]">
+                <pre className="mt-3 overflow-x-auto rounded-xl border border-line bg-card p-4 font-mono text-sm leading-relaxed text-heading">
                   {`git clone https://github.com/ArchibongHQ/loop-dont-prompt.git
 cd loop-dont-prompt
 npm install
 npm run dev`}
                 </pre>
-                <p className="mt-3 leading-relaxed text-[#C4BCA9]">
+                <p className="mt-3 leading-relaxed text-body">
                   The site runs at localhost:3000. No accounts, no env vars,
                   and no database are needed for v1.
                 </p>
               </div>
             </li>
-            <li className="flex gap-4 rounded-2xl border border-[#2E2820] p-6">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F5B544] font-mono text-sm text-[#F5B544]">
+            <li className="flex gap-4 rounded-2xl border border-line p-6">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent font-mono text-sm text-accent">
                 3
               </span>
               <div>
-                <p className="font-semibold text-[#F6F3EC]">Contribute</p>
-                <p className="mt-1 leading-relaxed text-[#C4BCA9]">
+                <p className="font-semibold text-heading">Contribute</p>
+                <p className="mt-1 leading-relaxed text-body">
                   Work on a branch off main, keep commits small and atomic,
                   and open a pull request against main. To add a loop instead
                   of code, use the{" "}
