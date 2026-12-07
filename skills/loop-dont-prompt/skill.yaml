@@ -1,0 +1,5 @@
+name: loop-dont-prompt
+title: Loop, Don't Prompt
+description: Build, run, verify and extend the Loop, Don't Prompt site — a Next.js directory of 42 agent loops with a local JSON dataset and a matching API route.
+category: Work and knowledge
+include_in_prompt: false
