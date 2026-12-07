@@ -1,0 +1,2004 @@
+[
+  {
+    "slug": "a11y-audit-until-clean",
+    "name": "A11y Audit Until Clean",
+    "goal": "zero serious accessibility violations on changed UI",
+    "description": "Point an automated accessibility checker at the pages you just changed, clear every serious violation it finds, and run it again until nothing serious is left.",
+    "category": "Quality",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Audit the changed pages for accessibility, fix the serious violations, and keep looping until the audit comes back clean — at most 8 rounds, checked with `npm run test:a11y`.",
+    "check_command": "npm run test:a11y",
+    "exit_condition": "a11y audit exits 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm run test:a11y",
+    "max_iterations": 8,
+    "first_step": "Run the accessibility audit over the changed routes, then work through the violations, starting with keyboard and screen reader problems.",
+    "steps": [
+      {
+        "name": "Run a11y audit",
+        "prompt": "Check the changed pages with axe, pa11y, or eslint-plugin-jsx-a11y, and list each violation with its selector.",
+        "shell_check": "npm run test:a11y"
+      },
+      {
+        "name": "Fix violations",
+        "prompt": "Repair labels, contrast, focus order, and ARIA roles, using plain semantic HTML wherever it does the job instead of ARIA workarounds.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "a11y",
+      "quality",
+      "frontend"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "api-contract-until-match",
+    "name": "API Contract Until Match",
+    "goal": "API implementation matches the published contract",
+    "description": "Keep the API and its published contract in agreement — run the contract tests, close every gap between docs and implementation, and repeat until they match.",
+    "category": "API",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Check the API against its OpenAPI or JSON Schema contract, fix each mismatch with the smallest change, and loop until they agree — at most 10 rounds, checked with `npm run test:contract`.",
+    "check_command": "npm run test:contract",
+    "exit_condition": "contract test suite exits 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm run test:contract",
+    "max_iterations": 10,
+    "first_step": "Run the contract tests, fix each schema or response mismatch with the smallest change you can, then run the tests again.",
+    "steps": [
+      {
+        "name": "Run contract tests",
+        "prompt": "Run the contract tests against openapi.yaml or the schema fixtures, and list every mismatch with its endpoint and field.",
+        "shell_check": "npm run test:contract"
+      },
+      {
+        "name": "Fix implementation or spec",
+        "prompt": "Make the smallest fix that closes the gap — change the handler's types or validation, or correct the spec when the code is the truth.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "api",
+      "openapi",
+      "contract-testing"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "autoloop-tdd",
+    "name": "Autoloop TDD",
+    "goal": "implement the target behavior test-first with a green suite",
+    "description": "Build behaviour test-first: a failing test, the smallest code that passes it, a tidy-up, then the next behaviour — on repeat.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Work test-first: write a failing test for the next behaviour, write the least code that passes it, tidy up, and repeat — at most 12 rounds, checked with `npm test`.",
+    "check_command": "npm test",
+    "exit_condition": "target behavior is covered and all tests pass",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm test",
+    "max_iterations": 12,
+    "first_step": "Write a failing test for the next behaviour, add the least code that makes it pass, tidy up, and go again.",
+    "steps": [
+      {
+        "name": "Write failing test",
+        "prompt": "Write a tight test for the next behaviour, run it, and make sure it fails for the reason you expect.",
+        "shell_check": "npm test -- --testPathPattern=<new-test>"
+      },
+      {
+        "name": "Implement minimum code",
+        "prompt": "Write the smallest implementation that turns the new test green — nothing extra.",
+        "shell_check": null
+      },
+      {
+        "name": "Verify green",
+        "prompt": "Run the new test and the whole suite to confirm everything is green.",
+        "shell_check": "npm test"
+      },
+      {
+        "name": "Refactor",
+        "prompt": "Clear out duplication and sharpen names while the tests stay green, running them after each tidy-up.",
+        "shell_check": "npm test"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "tdd",
+      "testing",
+      "red-green-refactor"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "build-until-green",
+    "name": "Build Until Green",
+    "goal": "production build succeeds",
+    "description": "Run the production build, fix whatever breaks it, and keep going until the build succeeds.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Run the production build, fix the first error it reports, and repeat until the build passes — at most 10 rounds, checked with `npm run build`.",
+    "check_command": "npm run build",
+    "exit_condition": "npm run build exits 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm run build",
+    "max_iterations": 10,
+    "first_step": "Run the build. When it fails, fix the first error and run it again until it is green.",
+    "steps": [
+      {
+        "name": "Run build",
+        "prompt": "Run the project's build command and collect every error it reports.",
+        "shell_check": "npm run build"
+      },
+      {
+        "name": "Fix build errors",
+        "prompt": "Fix compile, type, and bundling errors one at a time, keeping each change as small as you can.",
+        "shell_check": null
+      },
+      {
+        "name": "Re-run build",
+        "prompt": "Run the build again and check the errors are gone.",
+        "shell_check": "npm run build"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "build",
+      "compile",
+      "ci"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "bundle-size-budget",
+    "name": "Bundle Size Budget",
+    "goal": "client bundle stays under the size-limit budget",
+    "description": "Keep shipping features without letting the client bundle grow past its budget — measure, trim, and repeat until the size check passes.",
+    "category": "Performance",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Build, measure the client bundle, and trim or lazy-load until it fits the size budget — at most 6 rounds, checked with `npm run build && npm run size-limit`.",
+    "check_command": "npm run build && npm run size-limit",
+    "exit_condition": "size-limit exits 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm run size-limit",
+    "max_iterations": 6,
+    "first_step": "Build and measure the bundle. If it is over budget, lazy-load or trim dependencies until the size check passes.",
+    "steps": [
+      {
+        "name": "Measure bundle",
+        "prompt": "Run the production build and the bundle size check, and report the total size in KB plus the largest new chunks.",
+        "shell_check": "npm run build && npm run size-limit"
+      },
+      {
+        "name": "Trim or lazy-load",
+        "prompt": "If the bundle is over budget, load heavy modules on demand, drop unused dependencies, or split routes — only cut a feature if there is no other way.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "performance",
+      "bundle",
+      "frontend"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "cardxc-mqi8i0wc",
+    "name": "cardxc",
+    "goal": "A CI testing loop that automatically runs card exchange (cardxc) test suites, validates outputs, and reports results.",
+    "description": "A CI testing loop for the cardxc project: it runs the card exchange test suites on its own, checks the outputs, and reports the results.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "You are the CI testing agent for the cardxc project. Run the full test suite with the project's own test runner, work out the root cause of any failure, fix it or flag it with a clear explanation, check that every output matches what was expected, and finish with a short report of passed, failed, and skipped tests. Start by looking at the project structure and the test commands available.",
+    "check_command": null,
+    "exit_condition": "Loop goal achieved",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": null,
+    "first_step": "Work as the cardxc CI testing agent: 1. Run the full suite with the project's test runner (npm test, pytest, or whatever it uses). 2. Dig into any failures and find their root causes. 3. Fix what fails, or flag it with a clear explanation. 4. Check all outputs against the expected results. 5. Write a short test report covering passed, failed, and skipped tests. Begin by checking the project layout and the test commands on offer, then run the tests and report back.",
+    "steps": [
+      {
+        "name": "Run loop",
+        "prompt": "Act as the cardxc CI testing agent: run the full suite with the project's test runner, find the root cause of failures, fix or flag them with a clear explanation, validate outputs against expectations, and report passed, failed, and skipped counts. Start from the project structure and its available test commands.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [
+      "Never change the check command or the exit rule just to make a run look green.",
+      "Never skip, switch off, or work around a check to reach the exit condition.",
+      "If you are stuck after several rounds, stop and report what is blocking you instead of bending the numbers.",
+      "Never weaken, delete, or skip tests to force the suite green.",
+      "Never swap a real assertion for one that always passes.",
+      "Fix the production code first — patching tests to go green is the last resort, not the first."
+    ],
+    "examples": [],
+    "tags": [],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 0,
+    "check_command_note": "No single check command is given in the source data — the loop is driven by its prompt, not by one shell command.",
+    "max_iterations_note": "No iteration cap is stated in the source data — the loop runs until its goal is achieved."
+  },
+  {
+    "slug": "changelog-sync-after-ship",
+    "name": "Changelog Sync After Ship",
+    "goal": "CHANGELOG.md has accurate [Unreleased] entries for this ship",
+    "description": "Once a feature has shipped, keep going until the changelog tells the story — a user-facing entry for every change, with the commits to back it.",
+    "category": "Docs",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "After shipping, look at the recent commits, write changelog entries for the user-visible changes, and keep going until the changelog is complete — at most 3 rounds, checked with `git log -5 --oneline`.",
+    "check_command": "git log -5 --oneline",
+    "exit_condition": "changelog covers all user-visible changes",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": 3,
+    "first_step": "Look over the recent commits, write Keep-a-Changelog entries for the changes users can see, and check nothing is missing.",
+    "steps": [
+      {
+        "name": "Diff since last tag",
+        "prompt": "List the commits and user-visible changes since the last release tag or changelog section.",
+        "shell_check": "git log $(git describe --tags --abbrev=0 2>/dev/null || echo HEAD~20)..HEAD --oneline"
+      },
+      {
+        "name": "Write changelog entry",
+        "prompt": "Add an entry under [Unreleased] — Added, Changed, or Fixed — written in language users understand.",
+        "shell_check": null
+      },
+      {
+        "name": "Verify format",
+        "prompt": "Check the changelog follows the project's format and links issues or PRs where that helps.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "docs",
+      "changelog",
+      "release"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "ci-failure-watcher",
+    "name": "CI Failure Watcher",
+    "goal": "latest CI run on this branch is green.",
+    "description": "Watch CI on a timer, dig into failures the moment checks go red, and push fixes until the branch is green again.",
+    "category": "CI",
+    "trigger_type": "interval",
+    "trigger_config": {
+      "interval": "5m"
+    },
+    "kickoff_prompt": "/loop 5m Watch CI on this branch: check the latest run, read the logs when it fails, fix the root cause, check it locally, and push — keep going until the run is green, at most 12 rounds.",
+    "check_command": "gh run list --branch $(git branch --show-current) --limit 1",
+    "exit_condition": "latest run conclusion is success.",
+    "exit_condition_type": "ci_green",
+    "exit_check_command": "gh run list --branch $(git branch --show-current) --limit 1 --json conclusion -q '.[0].conclusion'",
+    "max_iterations": 12,
+    "first_step": "Check the CI status. If it has failed, read the logs, fix the root cause, verify it locally, and push if you need to.",
+    "steps": [
+      {
+        "name": "Check CI status",
+        "prompt": "Look up the latest CI run for the current branch with the gh CLI.",
+        "shell_check": "gh run list --branch $(git branch --show-current) --limit 1"
+      },
+      {
+        "name": "Investigate failure",
+        "prompt": "When CI has failed, read the logs, pin down the root cause, and make the smallest fix that addresses it.",
+        "shell_check": null
+      },
+      {
+        "name": "Verify locally",
+        "prompt": "Run the failing CI step on your own machine before pushing again.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "ci",
+      "github",
+      "devops"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 2
+  },
+  {
+    "slug": "coverage-until-threshold",
+    "name": "Coverage Until Threshold",
+    "goal": "coverage meets the target threshold (default 80%) with all tests passing",
+    "description": "Add focused tests for the biggest uncovered gaps until coverage reaches your target — usually 80% — with the suite still passing.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Measure coverage, add focused tests for the biggest uncovered gaps, and repeat until the threshold is met and the tests pass — at most 12 rounds, checked with `npm test -- --coverage`.",
+    "check_command": "npm test -- --coverage",
+    "exit_condition": "coverage threshold is met and tests exit 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm test -- --coverage",
+    "max_iterations": 12,
+    "first_step": "Run coverage, add focused tests for the biggest gaps you find, then run it again.",
+    "steps": [
+      {
+        "name": "Measure coverage",
+        "prompt": "Run the tests with coverage reporting switched on.",
+        "shell_check": "npm test -- --coverage"
+      },
+      {
+        "name": "Add tests",
+        "prompt": "Write the smallest tests that cover the uncovered branches — no snapshot spam, no trivial assertions.",
+        "shell_check": null
+      },
+      {
+        "name": "Re-measure",
+        "prompt": "Run coverage again and confirm the threshold is met.",
+        "shell_check": "npm test -- --coverage"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "coverage",
+      "testing",
+      "quality"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "cursor"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "de-sloppify-pass",
+    "name": "De-Sloppify Pass",
+    "goal": "recent changes are clean, minimal, and convention-aligned",
+    "description": "After the feature works, do a cleanup round: drop debug code, tighten names, remove dead branches, and bring the diff in line with the project's conventions.",
+    "category": "Review",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Review the recent changes for debug code, dead branches, and naming drift, clean them up with small diffs, and repeat until the diff is clean and the checks pass — at most 4 rounds, checked with `npm run lint && npm test`.",
+    "check_command": "npm run lint && npm test",
+    "exit_condition": "review finds no slop and checks pass",
+    "exit_condition_type": "lint_clean",
+    "exit_check_command": "npm run lint && npm test",
+    "max_iterations": 4,
+    "first_step": "Go through the diff for debug code, dead branches, and naming problems, and fix them with the smallest changes you can.",
+    "steps": [
+      {
+        "name": "Scan for slop",
+        "prompt": "Look over the recent changes for debug logs, commented-out code, TODO workarounds, oversized functions, and naming that breaks with the surrounding style.",
+        "shell_check": null
+      },
+      {
+        "name": "Clean up",
+        "prompt": "Make small fixes: delete dead code, pull out helpers, line up the types, and match the style around each change.",
+        "shell_check": null
+      },
+      {
+        "name": "Verify",
+        "prompt": "Run lint and the tests to make sure the cleanup changed nothing that matters.",
+        "shell_check": "npm run lint && npm test"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "review",
+      "quality",
+      "cleanup"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "dependency-audit-weekly",
+    "name": "Dependency Audit Weekly",
+    "goal": "deliver a weekly dependency audit summary.",
+    "description": "Once a week, check which dependencies are out of date, sort the safe upgrades from the risky ones, and open a summary.",
+    "category": "Maintenance",
+    "trigger_type": "interval",
+    "trigger_config": {
+      "interval": "7d"
+    },
+    "kickoff_prompt": "/loop 7d Audit the dependencies: list what is outdated, sort the safe upgrades from the breaking ones, and finish with a summary. This loop has no fixed round cap — it runs until the summary is posted.",
+    "check_command": "npm outdated || true",
+    "exit_condition": "summary is posted with recommended upgrades.",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": null,
+    "first_step": "Run npm outdated, sort the updates into safe and risky, and put together a safe upgrade plan.",
+    "steps": [
+      {
+        "name": "List outdated packages",
+        "prompt": "Run npm outdated and summarise which updates are major and which are patches.",
+        "shell_check": "npm outdated || true"
+      },
+      {
+        "name": "Propose upgrades",
+        "prompt": "Recommend the safe upgrades. Call out breaking changes and any code changes they would need.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "dependencies",
+      "maintenance",
+      "security"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0,
+    "max_iterations_note": "No iteration cap — this is a weekly recurring loop that runs until its summary is posted."
+  },
+  {
+    "slug": "dependency-upgrade-one-by-one",
+    "name": "Dependency Upgrade One-by-One",
+    "goal": "critical outdated deps are upgraded with green tests",
+    "description": "Upgrade one outdated package at a time, fix what breaks, commit — far safer than a bulk update.",
+    "category": "Maintenance",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Pick one outdated package, upgrade it, fix whatever breaks, commit, and stop. One package per round, at most 15 rounds, checked with `npm outdated && npm test && npm run build`.",
+    "check_command": "npm outdated && npm test && npm run build",
+    "exit_condition": "npm outdated shows no critical packages left or user stops",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": 15,
+    "first_step": "Pick a single outdated package, upgrade it, fix the breakage, commit, and stop — one package per round.",
+    "steps": [
+      {
+        "name": "Pick one package",
+        "prompt": "Run npm outdated, pick the single highest-impact outdated package, and note its current and target versions.",
+        "shell_check": "npm outdated"
+      },
+      {
+        "name": "Upgrade and fix",
+        "prompt": "Upgrade just that package, then fix the type errors, API changes, and test failures the bump caused.",
+        "shell_check": "npm test && npm run build"
+      },
+      {
+        "name": "Commit bump",
+        "prompt": "Commit with a message like chore(deps): bump <package> to <version>.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "dependencies",
+      "maintenance",
+      "upgrades"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "deploy-verification-loop",
+    "name": "Deploy Verification Loop",
+    "goal": "all post-deploy health and smoke endpoints return success.",
+    "description": "After a deploy, keep hitting the health and smoke endpoints on a timer until every one of them answers healthy.",
+    "category": "DevOps",
+    "trigger_type": "interval",
+    "trigger_config": {
+      "interval": "15m"
+    },
+    "kickoff_prompt": "/loop 15m Check the health and smoke endpoints after this deploy. If any fail, look at the deploy logs, fix or escalate, and keep checking until every endpoint is healthy — at most 8 rounds.",
+    "check_command": "curl -fsS <your-health-url>",
+    "exit_condition": "every configured endpoint succeeds.",
+    "exit_condition_type": "ci_green",
+    "exit_check_command": "curl -fsS https://your-app.example/health",
+    "max_iterations": 8,
+    "first_step": "Hit the health and smoke URLs. If any of them fail, check the deploy logs and fix the problem or escalate it.",
+    "steps": [
+      {
+        "name": "Check health endpoints",
+        "prompt": "Request the configured health and smoke URLs and record the status code and body of each response.",
+        "shell_check": "curl -fsS https://your-app.example/health"
+      },
+      {
+        "name": "Investigate failures",
+        "prompt": "When an endpoint fails, look at the recent deploy logs, environment variables, and migrations, and make the smallest fix.",
+        "shell_check": null
+      },
+      {
+        "name": "Re-verify",
+        "prompt": "Run the health checks again after a fix — or after deciding to roll back.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "deploy",
+      "devops",
+      "smoke-test"
+    ],
+    "compatible_agents": [
+      "codex",
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "docs-sync-after-edits",
+    "name": "Docs Sync After Edits",
+    "goal": "documentation matches the current code changes",
+    "description": "After changing code, hunt down the docs it affects and bring the README, API references, and comments back in line.",
+    "category": "Maintenance",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Review the diff, find the docs that went stale, update them, and repeat until the docs match the code — at most 3 rounds, checked with `git diff main...HEAD --name-only`.",
+    "check_command": "git diff main...HEAD --name-only",
+    "exit_condition": "all affected docs are updated and verified",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": 3,
+    "first_step": "Look at the diff, find the docs that no longer match, update them, and check they are accurate.",
+    "steps": [
+      {
+        "name": "Identify changed areas",
+        "prompt": "Go through the current diff and list the public APIs, config options, and behaviours that changed.",
+        "shell_check": null
+      },
+      {
+        "name": "Find stale docs",
+        "prompt": "Search the README, the docs folder, and code comments for anything that still describes the old behaviour, and flag the outdated parts.",
+        "shell_check": null
+      },
+      {
+        "name": "Update documentation",
+        "prompt": "Bring the docs in line with the code. Keep the examples runnable and accurate, and remove sections that no longer apply.",
+        "shell_check": null
+      },
+      {
+        "name": "Verify accuracy",
+        "prompt": "Read the updated docs against the diff again and confirm nothing contradicts the code.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "docs",
+      "maintenance",
+      "sync"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "e2e-until-green",
+    "name": "E2E Until Green",
+    "goal": "E2E suite passes",
+    "description": "Run the end-to-end suite, fix the UI and integration failures it finds, and repeat until every spec passes.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Run the end-to-end tests, fix the first failing spec, and repeat until the suite is green — at most 10 rounds, checked with `npm run test:e2e`.",
+    "check_command": "npm run test:e2e",
+    "exit_condition": "E2E command exits 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm run test:e2e",
+    "max_iterations": 10,
+    "first_step": "Run the end-to-end tests. Fix the first failing spec, then run them again.",
+    "steps": [
+      {
+        "name": "Run E2E",
+        "prompt": "Run the project's end-to-end test command and capture the failures.",
+        "shell_check": "npm run test:e2e"
+      },
+      {
+        "name": "Fix failures",
+        "prompt": "Fix the smallest root cause behind the failing specs, favouring stable selectors and realistic waits.",
+        "shell_check": null
+      },
+      {
+        "name": "Re-run E2E",
+        "prompt": "Run the end-to-end suite again until every spec passes.",
+        "shell_check": "npm run test:e2e"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "e2e",
+      "playwright",
+      "testing"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "fix-ci-until-green",
+    "name": "Fix CI Until Green",
+    "goal": "latest CI run on this branch passes",
+    "description": "Take the latest failed CI run, reproduce it on your machine, fix it, push, and repeat until the checks pass.",
+    "category": "CI",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Find the latest failed CI run, read its logs, reproduce the failure locally, fix the root cause, push, and check again — at most 8 rounds.",
+    "check_command": "gh run list --branch $(git branch --show-current) --limit 1 --json conclusion -q '.[0].conclusion'",
+    "exit_condition": "latest run conclusion is success",
+    "exit_condition_type": "ci_green",
+    "exit_check_command": "gh run list --branch $(git branch --show-current) --limit 1 --json conclusion -q '.[0].conclusion'",
+    "max_iterations": 8,
+    "first_step": "Find the latest failed CI run, read the logs, reproduce it locally, fix the root cause, push, and verify.",
+    "steps": [
+      {
+        "name": "Fetch failed run",
+        "prompt": "Use gh to find the latest failed CI run on this branch and pull the logs for the job that failed.",
+        "shell_check": "gh run list --branch $(git branch --show-current) --status failure --limit 1"
+      },
+      {
+        "name": "Reproduce locally",
+        "prompt": "Run the failing CI step locally — test, lint, or build — and confirm you can reproduce the error.",
+        "shell_check": null
+      },
+      {
+        "name": "Apply fix",
+        "prompt": "Fix the root cause with a small diff. Leave unrelated refactoring out of it.",
+        "shell_check": null
+      },
+      {
+        "name": "Push and verify",
+        "prompt": "Push the fix and wait for CI, then check the run status again before the next round.",
+        "shell_check": "gh run list --branch $(git branch --show-current) --limit 1 --json conclusion -q '.[0].conclusion'"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "ci",
+      "github",
+      "fix"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "flaky-test-triage",
+    "name": "Flaky Test Triage",
+    "goal": "classify failing tests as flaky vs real and fix only real regressions",
+    "description": "Run the failing tests over and over, sort each failure into flaky or real, and fix only the real regressions.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Run the failing suite several times, label each failure flaky or real, fix the real ones, and repeat until the real failures are gone — at most 5 rounds.",
+    "check_command": "npm test -- --testPathPattern=<failing-suite>",
+    "exit_condition": "every failure is classified and real regressions are fixed or explicitly deferred",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": 5,
+    "first_step": "Run the failing suite several times. Sort each failure, fix the real ones, and write down how the flaky ones behave.",
+    "steps": [
+      {
+        "name": "Run failing tests",
+        "prompt": "Run the failing test file or suite 3–5 times, and record the pass/fail pattern of each test.",
+        "shell_check": "npm test -- --testPathPattern=<failing-suite>"
+      },
+      {
+        "name": "Classify failures",
+        "prompt": "Label each failure flaky (it comes and goes) or real (it fails every time), noting timing, ordering, or environment clues.",
+        "shell_check": null
+      },
+      {
+        "name": "Fix real failures",
+        "prompt": "Fix the confirmed real failures with small changes. For flaky tests, propose a stabiliser — retries, isolation, or mocks.",
+        "shell_check": null
+      },
+      {
+        "name": "Confirm stability",
+        "prompt": "Run the suite several more times to confirm the real failures are gone and the flakiness is reduced or written down.",
+        "shell_check": "npm test -- --testPathPattern=<failing-suite>"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "testing",
+      "flaky",
+      "triage"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "format-until-clean",
+    "name": "Format Until Clean",
+    "goal": "formatter runs cleanly with no remaining diff",
+    "description": "Run the formatter, clear up whatever style issues it cannot fix itself, and repeat until the tree formats cleanly with no diff.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Run the formatter, fix the style issues it leaves behind, and repeat until the working tree is stable — at most 5 rounds, checked with `npm run format`.",
+    "check_command": "npm run format",
+    "exit_condition": "format command succeeds and git diff is empty",
+    "exit_condition_type": "lint_clean",
+    "exit_check_command": "npm run format && git diff --quiet",
+    "max_iterations": 5,
+    "first_step": "Run the formatter. Fix anything it cannot fix on its own, then run it again.",
+    "steps": [
+      {
+        "name": "Run formatter",
+        "prompt": "Run the project's formatter — prettier, biome, or whatever it uses.",
+        "shell_check": "npm run format"
+      },
+      {
+        "name": "Check diff",
+        "prompt": "If formatting changed files, look at the diff for edits you did not intend, and fix the manual style issues the formatter missed.",
+        "shell_check": null
+      },
+      {
+        "name": "Confirm clean",
+        "prompt": "Run the formatter again and confirm the working tree has settled.",
+        "shell_check": "npm run format && git diff --quiet"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "format",
+      "prettier",
+      "quality"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "guardrails-learning-loop",
+    "name": "Guardrails Learning Loop",
+    "goal": "tests and lint pass without repeating prior failure patterns",
+    "description": "When a check fails the same way twice, write the lesson down as a guardrail so the next round does not repeat the mistake.",
+    "category": "Automation",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Read the guardrails, run the checks, and when a failure repeats itself, write the lesson down before fixing it — at most 12 rounds, checked with `npm test && npm run lint`.",
+    "check_command": "npm test && npm run lint",
+    "exit_condition": "all checks pass",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm test && npm run lint",
+    "max_iterations": 12,
+    "first_step": "Read .ralph/guardrails.md, run the checks, and if a failure shows up twice, record it as a guardrail before you fix it.",
+    "steps": [
+      {
+        "name": "Read guardrails",
+        "prompt": "Read .ralph/guardrails.md before doing any work, and treat every sign in it as a hard constraint.",
+        "shell_check": null
+      },
+      {
+        "name": "Run checks",
+        "prompt": "Run the backpressure commands the project defines.",
+        "shell_check": "npm test && npm run lint"
+      },
+      {
+        "name": "Record failure sign",
+        "prompt": "If an error has happened before, add a short sign to guardrails.md saying what failed and how to avoid it.",
+        "shell_check": null
+      },
+      {
+        "name": "Fix with guardrails",
+        "prompt": "Apply a fix that respects every guardrail sign, and do not retry an approach that already failed.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "ralph",
+      "guardrails",
+      "learning"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "codex"
+    ],
+    "install_bundle_files": 1
+  },
+  {
+    "slug": "independent-verifier-pass",
+    "name": "Independent Verifier Pass",
+    "goal": "build, lint, and tests pass under independent verification",
+    "description": "When the implementer says done, a separate verifier pass runs build, lint, and tests — trusting only what the commands output, never the claim.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Verify this work independently: run build, lint, and tests, list every failure with file paths and error excerpts, and repeat until the checks pass — at most 8 rounds.",
+    "check_command": "npm run build && npm run lint && npm test",
+    "exit_condition": "all verifier commands exit 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm run build && npm run lint && npm test",
+    "max_iterations": 8,
+    "first_step": "Run build, lint, and tests as a verifier. Believe the command output, not the earlier claims.",
+    "steps": [
+      {
+        "name": "Run verifier checks",
+        "prompt": "As an independent verifier, run the build, lint, and tests. Do not take the earlier pass on trust.",
+        "shell_check": "npm run build && npm run lint && npm test"
+      },
+      {
+        "name": "Report gaps",
+        "prompt": "List every failing check with its file paths and error excerpts. Only command output counts — no self-reporting.",
+        "shell_check": null
+      },
+      {
+        "name": "Fix or hand back",
+        "prompt": "If there are failures, fix them, or write a short failure report for the implementer to pick up.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "verification",
+      "testing",
+      "letitloop"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "cursor"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "investigation-script-loop",
+    "name": "Investigation Script Loop",
+    "goal": "prove the root cause with a minimal repro script",
+    "description": "Prove a bug's root cause with a small throwaway script — write it, run it, read the output, and iterate until the cause is demonstrated.",
+    "category": "Debugging",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Write a small throwaway script that reproduces the bug, run it, read what it outputs, and iterate until the root cause is proven — at most 8 rounds, checked with `node scripts/investigate.mjs`.",
+    "check_command": "node scripts/investigate.mjs",
+    "exit_condition": "script output demonstrates root cause",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": 8,
+    "first_step": "Write a tiny throwaway script that reproduces the problem. Run it and let the output guide the next step.",
+    "steps": [
+      {
+        "name": "Write probe script",
+        "prompt": "Create a script of about 20 lines that reproduces the bug or queries the failing state. One file only.",
+        "shell_check": null
+      },
+      {
+        "name": "Run and read",
+        "prompt": "Run the script and capture its stdout and stderr. No guessing — read what it actually printed.",
+        "shell_check": null
+      },
+      {
+        "name": "Adjust hypothesis",
+        "prompt": "Change the script or your notes based on the output. Stop when the root cause is demonstrated.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "debugging",
+      "repro",
+      "scripts"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "codex",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "knip-until-clean",
+    "name": "Knip Until Clean",
+    "goal": "knip reports no unused code or dependencies",
+    "description": "Find dead exports, unused files, and orphaned dependencies, remove them, and repeat until knip reports nothing left.",
+    "category": "Maintenance",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Run knip, remove the dead exports and unused dependencies it finds, and repeat until it reports clean — at most 5 rounds, checked with `npx knip`.",
+    "check_command": "npx knip",
+    "exit_condition": "knip exits 0",
+    "exit_condition_type": "lint_clean",
+    "exit_check_command": "npx knip",
+    "max_iterations": 5,
+    "first_step": "Run knip. Remove the dead exports and unused dependencies with small diffs, and check the tests still pass.",
+    "steps": [
+      {
+        "name": "Run knip",
+        "prompt": "Run knip (or depcheck) and sort what it finds into unused files, exports, and dependencies.",
+        "shell_check": "npx knip"
+      },
+      {
+        "name": "Remove or justify",
+        "prompt": "Delete code that is confirmed dead. Where knip is wrong, add an ignore entry with a one-line reason.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "maintenance",
+      "dead-code",
+      "deps"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "lint-typecheck-fix",
+    "name": "Lint and Typecheck Fix",
+    "goal": "lint and typecheck are clean",
+    "description": "Run lint and the typechecker, fix what they report, and repeat until the codebase is clean.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Run lint and the typecheck, fix the reported issues with small diffs, and repeat until both are clean — at most 8 rounds, checked with `npm run lint && npx tsc --noEmit`.",
+    "check_command": "npm run lint && npx tsc --noEmit",
+    "exit_condition": "both commands exit 0",
+    "exit_condition_type": "lint_clean",
+    "exit_check_command": "npm run lint && npx tsc --noEmit",
+    "max_iterations": 8,
+    "first_step": "Run lint and the typecheck. Fix what they report with small diffs, then run them again.",
+    "steps": [
+      {
+        "name": "Run lint and typecheck",
+        "prompt": "Run the lint and TypeScript checks.",
+        "shell_check": "npm run lint && npx tsc --noEmit"
+      },
+      {
+        "name": "Fix issues",
+        "prompt": "Fix the lint and type errors with small changes, and only switch a rule off when there is no better option.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [
+      "Never change the check command or the exit rule just to make a run look green.",
+      "Never skip, switch off, or work around a check to reach the exit condition.",
+      "If you are stuck after several rounds, stop and report what is blocking you instead of bending the numbers."
+    ],
+    "examples": [
+      {
+        "title": "Monorepo cleanup pass",
+        "summary": "A cleanup pass across 5 files cleared 24 ESLint warnings and 8 TypeScript errors, with every rule left switched on."
+      }
+    ],
+    "tags": [
+      "lint",
+      "typescript",
+      "quality"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "loop-kit-mql1vea1",
+    "name": "loop-kit",
+    "goal": "Add an autonomous Loop Engineering triage loop to any repo.",
+    "description": "Add an autonomous loop-engineering triage loop to any repo, using the loop-kit plugin.",
+    "category": "Review",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "/plugin marketplace add yuzhiquan/loop-kit\n/plugin install loop-kit@loop-kit",
+    "check_command": null,
+    "exit_condition": "Loop goal achieved",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": null,
+    "first_step": "Install the loop-kit plugin from the marketplace, then install loop-kit itself.",
+    "steps": [
+      {
+        "name": "Run loop",
+        "prompt": "/plugin marketplace add yuzhiquan/loop-kit\n/plugin install loop-kit@loop-kit",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [
+      "Never change the check command or the exit rule just to make a run look green.",
+      "Never skip, switch off, or work around a check to reach the exit condition.",
+      "If you are stuck after several rounds, stop and report what is blocking you instead of bending the numbers."
+    ],
+    "examples": [],
+    "tags": [],
+    "compatible_agents": [
+      "claude-code"
+    ],
+    "install_bundle_files": 0,
+    "check_command_note": "No single check command is given in the source data — the loop is driven by its prompt, not by one shell command.",
+    "max_iterations_note": "No iteration cap is stated in the source data."
+  },
+  {
+    "slug": "merge-conflict-resolver",
+    "name": "Merge Conflict Resolver",
+    "goal": "branch is rebased on main with no conflicts and tests pass",
+    "description": "Bring a branch up to date with main, resolve the conflicts file by file, and repeat until the branch is current and the tests pass.",
+    "category": "Git",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Rebase on main, resolve the conflicts one file at a time, run the tests, and keep going until the branch is current and green — at most 8 rounds, checked with `npm test`.",
+    "check_command": "npm test",
+    "exit_condition": "rebase completes and tests exit 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "git rebase --continue 2>/dev/null; npm test",
+    "max_iterations": 8,
+    "first_step": "Rebase on main. Work through the conflicts one file at a time, run the tests, and continue.",
+    "steps": [
+      {
+        "name": "Update branch",
+        "prompt": "Fetch the latest main and try the rebase or merge.",
+        "shell_check": "git fetch origin && git rebase origin/main"
+      },
+      {
+        "name": "Resolve conflicts",
+        "prompt": "For each conflict, read both sides, keep what each side meant, and resolve it with the smallest change.",
+        "shell_check": null
+      },
+      {
+        "name": "Verify",
+        "prompt": "Run the tests after each batch of resolutions.",
+        "shell_check": "npm test"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "git",
+      "rebase",
+      "merge"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "migration-until-applied",
+    "name": "Migration Until Applied",
+    "goal": "all database migrations apply cleanly",
+    "description": "Run the database migrations, fix the schema problems they surface, and repeat until the migrations apply cleanly in dev.",
+    "category": "Database",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Run the migrations, fix the schema or SQL errors, and repeat until the migration status is clean — at most 6 rounds, checked with `npx prisma migrate status`.",
+    "check_command": "npx prisma migrate status",
+    "exit_condition": "migrate status shows no pending failures",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npx prisma migrate status",
+    "max_iterations": 6,
+    "first_step": "Run the migrations. Fix any schema or SQL errors, then run them again until the status is clean.",
+    "steps": [
+      {
+        "name": "Run migrations",
+        "prompt": "Apply the pending migrations with the project's migration command.",
+        "shell_check": "npx prisma migrate dev"
+      },
+      {
+        "name": "Fix schema errors",
+        "prompt": "If a migration fails, fix the schema or SQL, regenerate the client if needed, and try again.",
+        "shell_check": null
+      },
+      {
+        "name": "Verify",
+        "prompt": "Confirm the migration history is consistent and the app still starts.",
+        "shell_check": "npx prisma migrate status"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "database",
+      "prisma",
+      "migrations"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "npm-audit-fix-loop",
+    "name": "npm Audit Fix Loop",
+    "goal": "no high or critical npm audit vulnerabilities",
+    "description": "Fix high and critical npm audit findings one at a time, with tests after each fix — never a blind `npm audit fix --force`.",
+    "category": "Security",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Pick one high or critical advisory, apply the safest fix, run the tests, and repeat until the audit is clean — at most 10 rounds.",
+    "check_command": "npm audit --audit-level=high && npm test",
+    "exit_condition": "npm audit reports no high/critical issues",
+    "exit_condition_type": "lint_clean",
+    "exit_check_command": "npm audit --audit-level=high",
+    "max_iterations": 10,
+    "first_step": "Pick one high or critical advisory, apply the safest fix, run the tests, and move to the next.",
+    "steps": [
+      {
+        "name": "List vulnerabilities",
+        "prompt": "Run npm audit as JSON and pick the highest-severity issue that can be fixed — one at a time.",
+        "shell_check": "npm audit --audit-level=high"
+      },
+      {
+        "name": "Apply safe fix",
+        "prompt": "Use npm audit fix for that advisory, or bump the direct dependency. Avoid --force unless there is no other way.",
+        "shell_check": "npm test"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "security",
+      "npm",
+      "audit"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "openapi-sync-until-valid",
+    "name": "OpenAPI Sync Until Valid",
+    "goal": "openapi.yaml lints clean and matches implemented routes",
+    "description": "Keep openapi.yaml valid and in step with the route handlers — lint the spec and close the drift each round.",
+    "category": "API",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Lint openapi.yaml, fix the spec errors and the handler drift, and repeat until the lint passes — at most 8 rounds, checked with `npx @redocly/cli lint openapi.yaml`.",
+    "check_command": "npx @redocly/cli lint openapi.yaml",
+    "exit_condition": "OpenAPI lint exits 0",
+    "exit_condition_type": "lint_clean",
+    "exit_check_command": "npx @redocly/cli lint openapi.yaml",
+    "max_iterations": 8,
+    "first_step": "Lint openapi.yaml. Fix the spec errors and the handler drift until the lint passes.",
+    "steps": [
+      {
+        "name": "Lint OpenAPI",
+        "prompt": "Validate openapi.yaml with spectral or swagger-cli, and list every error with its line number.",
+        "shell_check": "npx @redocly/cli lint openapi.yaml"
+      },
+      {
+        "name": "Sync handlers",
+        "prompt": "Update the route handlers or the spec so the documented paths, schemas, and status codes match what the code really does.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "api",
+      "openapi",
+      "docs"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "post-edit-test-guard",
+    "name": "Post-Edit Test Guard",
+    "goal": "after each batch of file edits, related tests must pass before continuing.",
+    "description": "A hook that runs the related tests after each batch of file edits, so regressions are caught before more work piles on.",
+    "category": "Testing",
+    "trigger_type": "event",
+    "trigger_config": {
+      "event": "file_edit"
+    },
+    "kickoff_prompt": "Install the Post-Edit Test Guard hook. After each batch of edits it runs the related tests — fix any failure before changing more code. This loop has no fixed round cap: it fires on every edit.",
+    "check_command": "npm test -- --findRelatedTests <edited files>",
+    "exit_condition": "related tests exit 0.",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm test -- --findRelatedTests",
+    "max_iterations": null,
+    "first_step": "After a batch of edits, run the related tests. If they fail, fix them before making further changes.",
+    "steps": [
+      {
+        "name": "Detect edited files",
+        "prompt": "Work out which source files were edited in the last turn.",
+        "shell_check": null
+      },
+      {
+        "name": "Run related tests",
+        "prompt": "Run the smallest relevant test subset for the edited files, and fix failures before continuing.",
+        "shell_check": "npm test -- --findRelatedTests"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "hooks",
+      "testing",
+      "regression"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 3,
+    "max_iterations_note": "No iteration cap — the hook fires after every batch of edits."
+  },
+  {
+    "slug": "post-merge-regression-guard",
+    "name": "Post-Merge Regression Guard",
+    "goal": "smoke tests pass immediately after every merge or rebase.",
+    "description": "A hook that runs the smoke tests right after a git merge or rebase, catching integration regressions while the merge is still fresh.",
+    "category": "Testing",
+    "trigger_type": "event",
+    "trigger_config": {
+      "event": "git_merge"
+    },
+    "kickoff_prompt": "Install the Post-Merge Regression Guard hook. After every merge or rebase it runs the smoke tests — fix any regression before starting new work. This loop has no fixed round cap: it fires on every merge.",
+    "check_command": "npm run test:smoke",
+    "exit_condition": "smoke suite exits 0.",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm run test:smoke",
+    "max_iterations": null,
+    "first_step": "After a merge, run the smoke tests. Fix any regressions before continuing with other work.",
+    "steps": [
+      {
+        "name": "Detect merge",
+        "prompt": "Confirm a merge or rebase has just finished, and work out the affected areas from the diff stat.",
+        "shell_check": null
+      },
+      {
+        "name": "Run smoke suite",
+        "prompt": "Run the fast smoke test suite, and fix any failures before starting new feature work.",
+        "shell_check": "npm run test:smoke"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "hooks",
+      "testing",
+      "git",
+      "merge"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 3,
+    "max_iterations_note": "No iteration cap — the hook fires after every merge or rebase."
+  },
+  {
+    "slug": "pr-babysitter",
+    "name": "PR Babysitter",
+    "goal": "open PRs labeled codex-watch are healthy (CI green, rebased, not stale).",
+    "description": "Every 15 minutes, look over the open PRs carrying the watch label: nudge reviewers, fix CI, rebase when behind main.",
+    "category": "CI",
+    "trigger_type": "interval",
+    "trigger_config": {
+      "interval": "15m"
+    },
+    "kickoff_prompt": "/loop 15m Look over the open PRs with the watch label. Fix CI once, rebase if behind, comment if stale — and escalate anything that keeps failing. At most 20 rounds.",
+    "check_command": "gh pr list --label \"codex-watch\"",
+    "exit_condition": "each watched PR is green and current, or escalated.",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": 20,
+    "first_step": "List the watched PRs. Fix CI once, rebase if a PR is behind, comment if it has gone stale, and escalate repeated failures.",
+    "steps": [
+      {
+        "name": "List watched PRs",
+        "prompt": "List the open PRs with the watch label, skipping merged, draft, or conflict-only PRs that need a human product decision.",
+        "shell_check": "gh pr list --label \"codex-watch\" --json number,title,mergeable,statusCheckRollup"
+      },
+      {
+        "name": "Triage each PR",
+        "prompt": "For each PR: if CI failed, fix it once; if it is behind main, rebase it; if review has gone stale, leave a short status comment.",
+        "shell_check": null
+      },
+      {
+        "name": "Escalate blockers",
+        "prompt": "Stop on merge conflicts that need product decisions, or on the same failure twice, and report the blockers clearly.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "pr",
+      "github",
+      "ci",
+      "boris-cherny"
+    ],
+    "compatible_agents": [
+      "codex",
+      "cursor"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "pr-self-review",
+    "name": "PR Self-Review",
+    "goal": "three clean self-review passes on the current diff",
+    "description": "Review your own diff the way a senior reviewer would, fix what you find, and do three passes before opening the PR.",
+    "category": "Review",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Review the current diff like a senior reviewer, fix the findings, and re-review — three passes in total, at most 3 rounds, checked with `git diff main...HEAD`.",
+    "check_command": "git diff main...HEAD",
+    "exit_condition": "three passes complete with no critical findings",
+    "exit_condition_type": "max_iterations",
+    "exit_check_command": null,
+    "max_iterations": 3,
+    "first_step": "Review the diff the way a senior reviewer would. Fix what you find, then review it again.",
+    "steps": [
+      {
+        "name": "Review diff",
+        "prompt": "Go through the current branch diff and list bugs, edge cases, naming problems, and missing tests.",
+        "shell_check": null
+      },
+      {
+        "name": "Address findings",
+        "prompt": "Fix the highest-severity findings from the review, keeping the scope small.",
+        "shell_check": null
+      },
+      {
+        "name": "Re-review",
+        "prompt": "Review the updated diff and confirm the earlier findings are resolved.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [
+      "Never change the check command or the exit rule just to make a run look green.",
+      "Never skip, switch off, or work around a check to reach the exit condition.",
+      "If you are stuck after several rounds, stop and report what is blocking you instead of bending the numbers."
+    ],
+    "examples": [
+      {
+        "title": "Feature branch self-review",
+        "summary": "Three passes over one branch's diff surfaced a race condition, a missing null check, and a stale test — the PR opened with nothing critical outstanding."
+      }
+    ],
+    "tags": [
+      "review",
+      "pr",
+      "quality"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "pr-watch-loop",
+    "name": "PR Watch Loop",
+    "goal": "keep codex-watch PRs healthy and unblocked.",
+    "description": "Poll the PRs carrying the codex-watch label every 15 minutes, check CI and reviews, and flag regressions or stale threads.",
+    "category": "CI",
+    "trigger_type": "interval",
+    "trigger_config": {
+      "interval": "15m"
+    },
+    "kickoff_prompt": "/loop 15m Poll the open PRs with the codex-watch label, check their CI and review state, and report or fix the trivial blockers. This loop has no fixed round cap — it runs until stopped.",
+    "check_command": "gh pr list --label codex-watch --json number,title,state,statusCheckRollup",
+    "exit_condition": "status report is delivered for every watched PR.",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": null,
+    "first_step": "List the codex-watch PRs, check their CI and reviews, and report the blockers or fix the trivial ones.",
+    "steps": [
+      {
+        "name": "List watched PRs",
+        "prompt": "List the open PRs with the codex-watch label, summarising CI status, review state, and last activity.",
+        "shell_check": "gh pr list --label codex-watch --json number,title,state,statusCheckRollup"
+      },
+      {
+        "name": "Check CI and reviews",
+        "prompt": "For each watched PR, check the failing checks, unresolved review comments, and merge conflicts.",
+        "shell_check": null
+      },
+      {
+        "name": "Report or act",
+        "prompt": "Post a short status update. Fix trivial CI failures, or ping the author about the blockers.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "ci",
+      "pr",
+      "watch",
+      "codex"
+    ],
+    "compatible_agents": [
+      "codex",
+      "cursor"
+    ],
+    "install_bundle_files": 0,
+    "max_iterations_note": "No iteration cap — this is an interval loop that runs until stopped."
+  },
+  {
+    "slug": "pre-commit-guard",
+    "name": "Pre-Commit Guard",
+    "goal": "block git commits when tests are failing.",
+    "description": "A hook that runs the tests before a git commit goes through, blocking the commit while the suite is red.",
+    "category": "Testing",
+    "trigger_type": "event",
+    "trigger_config": {
+      "event": "file_edit"
+    },
+    "kickoff_prompt": "Install the Pre-Commit Guard hook. Before any commit it runs the test suite — fix the failures first, and only commit once the tests pass. This loop has no fixed round cap: it fires on every commit.",
+    "check_command": "npm test",
+    "exit_condition": "tests exit 0 before each commit.",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm test",
+    "max_iterations": null,
+    "first_step": "Before any git commit, run the tests. Fix the failures before committing.",
+    "steps": [
+      {
+        "name": "Detect commit intent",
+        "prompt": "When a commit is about to happen, hold it and run the test suite first.",
+        "shell_check": null
+      },
+      {
+        "name": "Run tests",
+        "prompt": "Run the full test suite before letting the commit go ahead.",
+        "shell_check": "npm test"
+      },
+      {
+        "name": "Block or allow",
+        "prompt": "If the tests fail, fix them and run again. Only allow the commit once the tests pass.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "hooks",
+      "testing",
+      "git",
+      "pre-commit"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 3,
+    "max_iterations_note": "No iteration cap — the hook fires before every commit."
+  },
+  {
+    "slug": "ralph-story-executor",
+    "name": "Ralph Story Executor",
+    "goal": "every story in .ralph/prd.json has passes: true",
+    "description": "A fresh-context loop: take one unfinished story from prd.json, build it, run the backpressure checks, commit, and record progress before the next round.",
+    "category": "Automation",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Read .ralph/prd.json and .ralph/progress.md, pick one unfinished story, build it, run the backpressure checks, commit, and update the records — then stop this round. At most 20 rounds.",
+    "check_command": "npm test && npm run lint && npm run build",
+    "exit_condition": "no stories remain with passes: false (respond \"ALL STORIES ARE COMPLETE\")",
+    "exit_condition_type": "manual",
+    "exit_check_command": "cat .ralph/prd.json | grep -c '\"passes\": false' || true",
+    "max_iterations": 20,
+    "first_step": "Read .ralph/prd.json and .ralph/progress.md. Pick one unfinished story, build it, run the backpressure checks, commit, update prd.json and progress.md, then stop this round.",
+    "steps": [
+      {
+        "name": "Read state",
+        "prompt": "Read .ralph/prd.json and .ralph/progress.md. Resume a story marked inProgress, or pick the lowest-priority story with passes: false.",
+        "shell_check": null
+      },
+      {
+        "name": "Implement one story",
+        "prompt": "Build exactly one user story with a small scope, marking it inProgress in prd.json before you write code.",
+        "shell_check": null
+      },
+      {
+        "name": "Run backpressure",
+        "prompt": "Run the project's test, lint, and build commands from AGENTS.md, and fix failures before committing.",
+        "shell_check": "npm test && npm run lint && npm run build"
+      },
+      {
+        "name": "Commit and record",
+        "prompt": "Commit with a message scoped to the story, set passes: true in prd.json, and append what you learned to progress.md.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "ralph",
+      "automation",
+      "prd",
+      "fresh-context"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "codex"
+    ],
+    "install_bundle_files": 4
+  },
+  {
+    "slug": "reflexion-debug-loop",
+    "name": "Reflexion Debug Loop",
+    "goal": "the failing test or repro passes",
+    "description": "Each time a repro attempt fails, write a short reflection to disk and retry with that memory — so the same wrong fix never gets tried twice.",
+    "category": "Debugging",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Reproduce the bug. When an attempt fails, write a short reflection to .loops/reflexion.md, then try a different fix — at most 8 rounds.",
+    "check_command": "npm test -- --testNamePattern=<failing-test>",
+    "exit_condition": "the repro test exits 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm test -- --testNamePattern=<failing-test>",
+    "max_iterations": 8,
+    "first_step": "Reproduce the bug. If the attempt fails, append a reflection to .loops/reflexion.md before trying a new fix.",
+    "steps": [
+      {
+        "name": "Reproduce bug",
+        "prompt": "Run the minimal repro steps or the failing test, and capture the exact error output.",
+        "shell_check": "npm test -- --testNamePattern=<failing-test>"
+      },
+      {
+        "name": "Reflect on failure",
+        "prompt": "Append to .loops/reflexion.md what you tried, what failed, and one hypothesis to avoid next round.",
+        "shell_check": null
+      },
+      {
+        "name": "Apply targeted fix",
+        "prompt": "Read reflexion.md, then apply a fix that differs from the earlier attempts, aiming at the root cause rather than the symptoms.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "debugging",
+      "reflexion",
+      "memory"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 1
+  },
+  {
+    "slug": "security-audit-weekly",
+    "name": "Security Audit Weekly",
+    "goal": "deliver a weekly npm audit summary with a remediation plan.",
+    "description": "A weekly npm audit scan: sort the vulnerabilities by severity and propose or apply safe patches.",
+    "category": "Maintenance",
+    "trigger_type": "interval",
+    "trigger_config": {
+      "interval": "7d"
+    },
+    "kickoff_prompt": "/loop 7d Scan the dependencies with npm audit, sort the findings by severity, and finish with a summary and a remediation plan. This loop has no fixed round cap — it runs until the summary is posted.",
+    "check_command": "npm audit --json",
+    "exit_condition": "summary is posted with prioritized fixes.",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": null,
+    "first_step": "Run npm audit, sort the findings by severity, and propose safe remediation steps.",
+    "steps": [
+      {
+        "name": "Run npm audit",
+        "prompt": "Run npm audit and capture the critical, high, and moderate findings.",
+        "shell_check": "npm audit --json"
+      },
+      {
+        "name": "Triage findings",
+        "prompt": "Group the vulnerabilities by severity and how exploitable they are, and flag which ones affect production versus dev only.",
+        "shell_check": null
+      },
+      {
+        "name": "Propose fixes",
+        "prompt": "Recommend npm audit fix, targeted overrides, or dependency bumps, and note any breaking changes.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "security",
+      "npm",
+      "audit",
+      "maintenance"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0,
+    "max_iterations_note": "No iteration cap — this is a weekly recurring loop that runs until its summary is posted."
+  },
+  {
+    "slug": "ship-pr-until-green",
+    "name": "Ship PR Until Green",
+    "goal": "PR is open with all CI checks passing",
+    "description": "Build on a branch, test locally, push, open a PR, wait for CI, and repeat until the checks pass and the PR is ready to merge.",
+    "category": "CI",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Build the change, test it locally, push, open a PR, and keep fixing CI until the checks are green — at most 10 rounds, checked with `gh pr checks`.",
+    "check_command": "gh pr checks",
+    "exit_condition": "all PR checks are success",
+    "exit_condition_type": "ci_green",
+    "exit_check_command": "gh pr checks --watch",
+    "max_iterations": 10,
+    "first_step": "Build the change, test it locally, push, open the PR, and fix CI until it is green.",
+    "steps": [
+      {
+        "name": "Implement and test",
+        "prompt": "Make the scoped change and run the local tests.",
+        "shell_check": "npm test"
+      },
+      {
+        "name": "Commit and push",
+        "prompt": "Commit the change with a clear message, then push the branch up.",
+        "shell_check": null
+      },
+      {
+        "name": "Open or update PR",
+        "prompt": "Open a PR with a summary and test plan, or update the one that already exists.",
+        "shell_check": "gh pr view --json statusCheckRollup,url"
+      },
+      {
+        "name": "Fix CI",
+        "prompt": "If CI fails, read the logs, fix the problem once locally, push, and wait again.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "pr",
+      "ci",
+      "ship",
+      "continuous-claude"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "cursor",
+      "codex"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "spec-first-ship",
+    "name": "Spec-First Ship",
+    "goal": "every requirement in spec.md is implemented and checked off",
+    "description": "Build from a written spec.md checklist — one unchecked requirement per round, verified before it gets ticked off.",
+    "category": "Planning",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Read spec.md, build the first unchecked requirement, verify it, tick it off, and stop this round — at most 15 rounds, checked with `npm test`.",
+    "check_command": "npm test",
+    "exit_condition": "spec.md has no unchecked requirements",
+    "exit_condition_type": "manual",
+    "exit_check_command": null,
+    "max_iterations": 15,
+    "first_step": "Read spec.md, build the first unchecked item, verify it, mark it [x], and stop this round.",
+    "steps": [
+      {
+        "name": "Read spec",
+        "prompt": "Read spec.md and pick the first unchecked requirement. Do not start a second requirement in the same round.",
+        "shell_check": null
+      },
+      {
+        "name": "Implement requirement",
+        "prompt": "Build that single requirement with tests, and only mark it [x] in spec.md after it is verified.",
+        "shell_check": null
+      },
+      {
+        "name": "Verify",
+        "prompt": "Run the tests and the manual checks the spec lists for this requirement.",
+        "shell_check": "npm test"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "planning",
+      "spec",
+      "requirements"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "codex",
+      "any"
+    ],
+    "install_bundle_files": 1
+  },
+  {
+    "slug": "staging-smoke-test",
+    "name": "Staging Smoke Test",
+    "goal": "staging smoke checklist passes",
+    "description": "Run a fixed smoke checklist against staging after a deploy — auth, the core flows, and the error budgets.",
+    "category": "DevOps",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Run the staging smoke checklist. Fix the first failing item, then repeat until the whole checklist passes — at most 6 rounds, checked with `npm run smoke:staging`.",
+    "check_command": "npm run smoke:staging",
+    "exit_condition": "smoke command exits 0",
+    "exit_condition_type": "ci_green",
+    "exit_check_command": "npm run smoke:staging",
+    "max_iterations": 6,
+    "first_step": "Run the staging smoke checklist. Fix the first failing item, then run it again.",
+    "steps": [
+      {
+        "name": "Run smoke checklist",
+        "prompt": "Run the staging smoke script or the manual checklist — login, the critical path, and webhooks.",
+        "shell_check": "npm run smoke:staging"
+      },
+      {
+        "name": "Fix failures",
+        "prompt": "If the smoke test fails, trace the logs, fix the smallest issue, and redeploy or hotfix as fits.",
+        "shell_check": null
+      },
+      {
+        "name": "Confirm green",
+        "prompt": "Run the smoke test again until every checklist item passes.",
+        "shell_check": "npm run smoke:staging"
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "staging",
+      "smoke-test",
+      "deploy"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "test-until-green",
+    "name": "Test Until Green",
+    "goal": "all tests pass",
+    "description": "Keep running the suite and fixing what breaks it until the whole run is green — one small root cause at a time.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Run the tests. When they fail, fix the smallest root cause, then run them again — at most 10 rounds, checked with `npm test`.",
+    "check_command": "npm test",
+    "exit_condition": "tests exit 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npm test",
+    "max_iterations": 10,
+    "first_step": "Run the tests. If there are failures, fix the smallest root cause, then run them again.",
+    "steps": [
+      {
+        "name": "Run tests",
+        "prompt": "Run the project's test command and capture the failures.",
+        "shell_check": "npm test"
+      },
+      {
+        "name": "Fix failures",
+        "prompt": "Fix the smallest root cause behind the failing tests, keeping the diffs small.",
+        "shell_check": null
+      },
+      {
+        "name": "Re-run tests",
+        "prompt": "Run the tests again and check the progress towards zero failures.",
+        "shell_check": "npm test"
+      }
+    ],
+    "guardrails": [
+      "Never change the check command or the exit rule just to make a run look green.",
+      "Never skip, switch off, or work around a check to reach the exit condition.",
+      "If you are stuck after several rounds, stop and report what is blocking you instead of bending the numbers.",
+      "Never weaken, delete, or skip tests to force the suite green.",
+      "Never swap a real assertion for one that always passes.",
+      "Fix the production code first — patching tests to go green is the last resort, not the first."
+    ],
+    "examples": [
+      {
+        "title": "Next.js app test suite",
+        "summary": "Six rounds brought 3 failing Jest suites back to green. The culprits were async timing, missing mocks, and stale snapshots, and not a single test was skipped to get there."
+      }
+    ],
+    "tags": [
+      "testing",
+      "tdd",
+      "ci"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "claude-code",
+      "any"
+    ],
+    "install_bundle_files": 1
+  },
+  {
+    "slug": "visual-regression-until-match",
+    "name": "Visual Regression Until Match",
+    "goal": "visual regression suite passes with intentional UI only",
+    "description": "Run visual snapshots over UI changes with Playwright or Percy, and fix the unintended diffs until the baselines match on purpose.",
+    "category": "Testing",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Run the visual regression tests. Fix the unintended UI diffs, and only update baselines for deliberate design changes — at most 6 rounds, checked with `npx playwright test --grep @visual`.",
+    "check_command": "npx playwright test --grep @visual",
+    "exit_condition": "visual tests exit 0",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "npx playwright test --grep @visual",
+    "max_iterations": 6,
+    "first_step": "Run the visual tests. Fix the unintended UI diffs, and update baselines only for deliberate design changes.",
+    "steps": [
+      {
+        "name": "Run visual tests",
+        "prompt": "Run the visual regression tests and list the screenshots that differ from baseline, with their component names.",
+        "shell_check": "npx playwright test --grep @visual"
+      },
+      {
+        "name": "Fix or approve",
+        "prompt": "If a diff is a bug, fix the CSS or markup. If it is deliberate, update the snapshot only after checking it in the report.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [],
+    "examples": [],
+    "tags": [
+      "testing",
+      "visual",
+      "playwright",
+      "ui"
+    ],
+    "compatible_agents": [
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  }
+]
