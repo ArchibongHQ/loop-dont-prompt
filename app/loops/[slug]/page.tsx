@@ -343,17 +343,6 @@ export default async function LoopPage({
         </div>
       </article>
 
-      <footer className="w-full border-t border-[#2E2820]">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 sm:px-8">
-          <p className="text-sm text-[#A89F8A]">Loop, Don’t Prompt</p>
-          <Link
-            href="/loops"
-            className="text-sm font-medium text-[#F5B544] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B544]"
-          >
-            Browse all loops
-          </Link>
-        </div>
-      </footer>
     </main>
   );
 }
