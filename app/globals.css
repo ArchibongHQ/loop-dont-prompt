@@ -10,7 +10,7 @@
  *
  * Netlify badge fallback: the hosting badge is a fixed 194x64 frame
  * at the bottom-right that no code in this repo can remove. The body
- * keeps 88px of clear space below the footer so the badge never
+ * keeps 96px of clear space below the footer so the badge never
  * covers page content at the bottom of any page. The real fix is the
  * Netlify dashboard toggle (Site settings, deploy badge off).
  */
@@ -33,6 +33,6 @@ body {
   background: var(--color-ink);
   color: var(--color-heading);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
-  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   scroll-padding-bottom: 96px;
 }
