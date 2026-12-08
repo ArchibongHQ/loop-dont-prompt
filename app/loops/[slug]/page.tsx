@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { getAllLoops, getLoopBySlug, type Loop } from "@/lib/loops";
 import { agentDisplayName, triggerLabel } from "@/lib/labels";
 import CopyButton from "@/components/CopyButton";
+import ShareButton from "@/components/ShareButton";
 
 /**
  * Loop detail page. Read mode: the loop is the content — goal, trigger,
@@ -13,12 +14,18 @@ import CopyButton from "@/components/CopyButton";
  * Every word of loop content is rendered from data/loops.json through
  * lib/loops.ts. No counts, no metrics, no invented numbers.
  *
- * Agent deeplinks: only the Claude Code scheme is included, verified
- * against Anthropic's public docs (code.claude.com/docs/en/deep-links):
+ * Agent deeplinks: the Claude Code scheme is verified against
+ * Anthropic's public docs (code.claude.com/docs/en/deep-links):
  * `claude-cli://open?q=<url-encoded prompt>`, prompt pre-filled and
- * never sent until Enter is pressed. Cursor and Codex schemes were
- * not verified against their vendors' own docs in this pass, so no
- * link is offered for them — the copy button covers every agent.
+ * never sent until Enter is pressed. The Cursor scheme is verified
+ * against Cursor's own docs (cursor.com/docs/reference/deeplinks,
+ * updated 25 Nov 2026): `cursor://anysphere.cursor-deeplink/prompt?text=<url-encoded prompt>`,
+ * prompt pre-filled, never auto-executed, whole URL at most 10,000
+ * characters after encoding. A loop whose deeplink would exceed that
+ * limit gets a "Copy for Cursor" button instead of a broken link.
+ * Codex's scheme was not verified against its vendor docs in this
+ * pass, so no link is offered for it — the copy button covers every
+ * agent.
  */
 
 export function generateStaticParams() {
@@ -32,7 +39,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const loop = getLoopBySlug(slug);
-  if (!loop) return { title: "Loop not found — Loop, Don’t Prompt" };
+  // Unknown slug: notFound() renders the not-found UI (and its
+  // title). The HTTP 404 status itself comes from proxy.ts, which
+  // checks the slug before streaming starts — a notFound() inside
+  // the page runs after the shell streams with a 200 status under
+  // Cache Components, so it cannot set the status on its own.
+  if (!loop) notFound();
   return {
     title: `${loop.name} — Loop, Don’t Prompt`,
     description: loop.description,
@@ -81,6 +93,11 @@ export default async function LoopPage({
 
   const files = bundleFiles(loop.slug);
   const claudeLink = `claude-cli://open?q=${encodeURIComponent(loop.kickoff_prompt)}`;
+  // Cursor's own docs cap a deeplink URL at 10,000 characters after
+  // encoding; a longer prompt gets a copy button instead of a link
+  // that would be cut off.
+  const cursorLink = `cursor://anysphere.cursor-deeplink/prompt?text=${encodeURIComponent(loop.kickoff_prompt)}`;
+  const cursorLinkFits = cursorLink.length <= 10000;
 
   return (
     <main className="min-h-screen w-full overflow-x-clip bg-ink font-sans text-heading">
@@ -248,7 +265,7 @@ export default async function LoopPage({
             </section>
           ) : null}
 
-          {/* Kickoff: copy, or open straight in Claude Code. */}
+          {/* Kickoff: copy, open in an agent, share, or download. */}
           <section className="mt-12 rounded-2xl border border-accent bg-raised p-6 sm:p-8">
             <h2 className="text-2xl font-semibold tracking-tight text-heading sm:text-3xl">
               Start this loop
@@ -264,11 +281,35 @@ export default async function LoopPage({
               >
                 Open in Claude Code
               </a>
+              {cursorLinkFits ? (
+                <a
+                  href={cursorLink}
+                  className="inline-flex items-center rounded-full bg-accent px-4 py-3 text-sm font-semibold text-ink transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  Open in Cursor
+                </a>
+              ) : (
+                <CopyButton
+                  text={loop.kickoff_prompt}
+                  label="Copy for Cursor"
+                />
+              )}
+              <ShareButton slug={loop.slug} />
+              <a
+                href={`/api/loops/${loop.slug}/download`}
+                download
+                className="inline-flex items-center rounded-full border border-accent bg-transparent px-4 py-3 text-sm font-semibold text-accent transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Download loop (.zip)
+              </a>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-body">
-              The link fills the prompt box in Claude Code and sends nothing
-              until you press Enter. Copy the prompt instead to use any other
-              agent.
+              The deeplinks fill the prompt box in Claude Code or Cursor
+              and send nothing until you press Enter. Copy the prompt
+              instead to use any other agent. The download is a zip with
+              a README and the kickoff prompt, plus this loop&apos;s
+              install files when it ships any — extract it at your
+              project root.
             </p>
           </section>
 

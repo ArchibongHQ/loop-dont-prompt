@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAllLoops, getLoopBySlug } from "@/lib/loops";
+import { FEATURED_SLUGS, getAllLoops, getLoopBySlug } from "@/lib/loops";
 import { AGENT_DISPLAY_NAMES } from "@/lib/labels";
 import CopyButton from "@/components/CopyButton";
 import HeroPanel from "@/components/HeroPanel";
@@ -11,13 +11,6 @@ import Reveal from "@/components/Reveal";
  * Every loop on this page is rendered from data/loops.json through
  * lib/loops.ts. No counts, no metrics, no invented numbers.
  */
-
-const FEATURED_SLUGS = [
-  "test-until-green",
-  "build-until-green",
-  "lint-typecheck-fix",
-  "ralph-story-executor",
-];
 
 const HOW_IT_WORKS = [
   {
@@ -230,8 +223,14 @@ export default function Home() {
                   {trending.steps[0]?.prompt ??
                     "Open the loop to see its first step."}
                 </p>
-                <div className="mt-5">
+                <div className="mt-5 flex flex-wrap items-center gap-3">
                   <CopyButton text={trending.kickoff_prompt} />
+                  <Link
+                    href={`/loops/${trending.slug}`}
+                    className="inline-flex min-h-11 items-center text-base font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    View loop
+                  </Link>
                 </div>
               </div>
             </div>
@@ -277,8 +276,14 @@ export default function Home() {
                     </dd>
                   </div>
                 </dl>
-                <div className="mt-5">
+                <div className="mt-5 flex flex-wrap items-center gap-3">
                   <CopyButton text={loop.kickoff_prompt} />
+                  <Link
+                    href={`/loops/${loop.slug}`}
+                    className="inline-flex min-h-11 items-center text-base font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    View loop
+                  </Link>
                 </div>
               </article>
             ))}

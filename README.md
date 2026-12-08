@@ -222,6 +222,8 @@ npm run lint    # lint the codebase
 
 All 68 loops live in `data/loops.json`, served by the pages and by the API route at `/api/loops/published` — one source of truth, no duplication. Install bundles live under `public/install-bundles/`.
 
+The API returns each loop with reference-compatible camelCase fields (`title`, `kickoffPrompt`, `triggerType`, `exitCondition`, `installBundle`, `featured`, `version`) alongside the stored snake_case keys, so existing consumers keep working. `installBundle` is present for every loop, with a per-loop zip download at `/api/loops/<slug>/download` (README + kickoff, plus install files when the loop ships any). A versioned alias lives at `/api/v1/loops/published`, and the whole dataset exports as Markdown or CSV at `/api/loops/export?format=md|csv`. No usage counts are returned — none are tracked, and none are invented.
+
 ## Fork this repo
 
 This site is open source. Fork it, run it locally, and make it yours.
