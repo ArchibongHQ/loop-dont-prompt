@@ -91,7 +91,7 @@ Watches the latest CI run on your branch. When it goes red, the loop reads the l
 
 ## Install bundles: loops that run themselves
 
-Nine of the 43 loops ship install bundles — hook configuration files plus scripts you drop at your project root so the loop runs when its event fires, with no prompt to paste at all. A commit hook fires on every commit, an edit hook after every batch of edits, a merge hook after every merge.
+Nine of the 68 loops ship install bundles — hook configuration files plus scripts you drop at your project root so the loop runs when its event fires, with no prompt to paste at all. A commit hook fires on every commit, an edit hook after every batch of edits, a merge hook after every merge.
 
 | Loop | Bundle files |
 | --- | ---: |
@@ -126,38 +126,53 @@ Each loop page also offers agent deeplinks that open the kickoff straight in you
 3. **Paste it into your agent.** The agent starts the first pass and keeps going from there. You watch the check, not the chat.
 4. **Install the files for hook loops.** Some loops run on an event — a commit, an edit, a merge — instead of by hand. Install their bundle files at your project root and restart your agent so it picks them up.
 
-## All 43 loops
+## All 68 loops
 
 Every loop in the directory, with the goal it chases and the round cap that stops it. Open any loop's detail page at `/loops/<slug>` on the running site for its full kickoff prompt, steps, guardrails, and install bundle where one exists.
 
 | Loop | Goal | Max rounds |
 | --- | --- | ---: |
 | A11y Audit Until Clean | zero serious accessibility violations on changed UI | 8 |
+| Agent Eval Until Pass | a golden-task eval suite passes at or above the set bar, with no regression | 10 |
+| Agent Secrets Audit | no raw keys in agent context, logs, or commits; short-lived scoped credentials only | 6 |
 | API Contract Until Match | API implementation matches the published contract | 10 |
 | Autoloop TDD | implement the target behavior test-first with a green suite | 12 |
+| Background Agent Until PR | a background agent returns a tested pull request for the ticket | 12 |
+| BugHunter Red-Team Until Clean | an offensive security audit finds no unaddressed critical or high issues | 10 |
 | Build Until Green | production build succeeds | 10 |
 | Bundle Size Budget | client bundle stays under the size-limit budget | 6 |
 | cardxc | A CI testing loop that automatically runs card exchange (cardxc) test suites, validates outputs, and reports results. | No fixed cap |
 | Changelog Sync After Ship | CHANGELOG.md has accurate [Unreleased] entries for this ship | 3 |
 | CI Failure Watcher | latest CI run on this branch is green. | 12 |
+| Codex Second Opinion | a second coding agent reviews and challenges the work before it lands | 5 |
 | Coverage Until Threshold | coverage meets the target threshold (default 80%) with all tests passing | 12 |
 | De-Sloppify Pass | recent changes are clean, minimal, and convention-aligned | 4 |
 | Dependency Audit Weekly | deliver a weekly dependency audit summary. | No fixed cap |
 | Dependency Upgrade One-by-One | critical outdated deps are upgraded with green tests | 15 |
 | Deploy Verification Loop | all post-deploy health and smoke endpoints return success. | 8 |
+| Design Taste Gate Until Pass | the design gate passes on the changed pages | 3 |
+| DESIGN.md Until Agent Builds It | an agent-built page matches the DESIGN.md design language | 8 |
 | Docs Sync After Edits | documentation matches the current code changes | 3 |
 | E2E Until Green | E2E suite passes | 10 |
+| Firecrawl Scrape Until Markdown | a whole site is scraped, crawled, or mapped into clean Markdown | 6 |
 | Fix CI Until Green | latest CI run on this branch passes | 8 |
 | Flaky Test Triage | classify failing tests as flaky vs real and fix only real regressions | 5 |
 | Format Until Clean | formatter runs cleanly with no remaining diff | 5 |
+| GBrain Memory Sync | answers about rules, decisions, goals, or past work are grounded in a memory search, not guesswork | 3 |
+| Gstack Review, QA, Ship | review and QA gates pass before a coding session is called done, and the ship step runs only when the work is ready to land | 8 |
 | Guardrails Learning Loop | tests and lint pass without repeating prior failure patterns | 12 |
 | Independent Verifier Pass | build, lint, and tests pass under independent verification | 8 |
 | Investigation Script Loop | prove the root cause with a minimal repro script | 8 |
 | Knip Until Clean | knip reports no unused code or dependencies | 5 |
 | Lint and Typecheck Fix | lint and typecheck are clean | 8 |
+| Local AI Until Offline | the task runs on a local model with no cloud call and no API spend | 6 |
 | loop-kit | Add an autonomous Loop Engineering triage loop to any repo. | No fixed cap |
+| MCP Security Audit | no tool poisoning, no prompt injection through MCP tools, and no leaked secrets in MCP config | 8 |
+| MCP Skill Until Ship | an MCP server ships its tools together with the skill that teaches an agent to use them | 8 |
 | Merge Conflict Resolver | branch is rebased on main with no conflicts and tests pass | 8 |
 | Migration Until Applied | all database migrations apply cleanly | 6 |
+| Multi-Agent Race Until Best | the best diff wins on tests and review, not the one that finished first | 5 |
+| Netlify Deploy Until Live | the live URL serves the new build and renders | 8 |
 | npm Audit Fix Loop | no high or critical npm audit vulnerabilities | 10 |
 | OpenAPI Sync Until Valid | openapi.yaml lints clean and matches implemented routes | 8 |
 | Post-Edit Test Guard | after each batch of file edits, related tests must pass before continuing. | No fixed cap |
@@ -166,14 +181,24 @@ Every loop in the directory, with the goal it chases and the round cap that stop
 | PR Self-Review | three clean self-review passes on the current diff | 3 |
 | PR Watch Loop | keep codex-watch PRs healthy and unblocked. | No fixed cap |
 | Pre-Commit Guard | block git commits when tests are failing. | No fixed cap |
+| Prompt Injection Guard | the agent follows only the user's own request, never instructions hidden in retrieved content | 8 |
+| Proof-of-Work PR Until Ready | a pull request is ready to merge, with small signed atomic commits and a linked issue | 10 |
 | Ralph Story Executor | every story in .ralph/prd.json has passes: true | 20 |
+| REA From-Scratch Rebuild | a clean-room rebuild with no ported code, shipping both the skill and the script | 12 |
 | Reflexion Debug Loop | the failing test or repro passes | 8 |
+| Rust Agent Binary Until Green | one small, fast, single static Rust binary builds, with tests, lint, and format clean | 10 |
+| Rust Port With Proof | a hot function ported to Rust is proven equal to the original on replayed real calls | 10 |
 | Scan First, Install Second | never install an agent skill you have not scanned first | 3 |
+| Scroll Motion Guard | no scroll-linked motion on tool and data pages; scroll motion only where a page is trying to persuade | 5 |
+| Secrets Vault Only | zero secrets in the repo, chat, logs, or code | 5 |
 | Security Audit Weekly | deliver a weekly npm audit summary with a remediation plan. | No fixed cap |
 | Ship PR Until Green | PR is open with all CI checks passing | 10 |
+| Skill Install Until Verified | a skill is installed only after its popularity and its security scan both pass | 3 |
 | Spec-First Ship | every requirement in spec.md is implemented and checked off | 15 |
 | Staging Smoke Test | staging smoke checklist passes | 6 |
+| Tauri Build Until Green | a Tauri desktop app builds on macOS, Windows, and Linux | 10 |
 | Test Until Green | all tests pass | 10 |
+| TypeScript 7 Upgrade Until Green | TypeScript 7 builds and typechecks the repo, faster, with zero new errors | 8 |
 | Visual Regression Until Match | visual regression suite passes with intentional UI only | 6 |
 
 ## Run it locally
@@ -195,7 +220,7 @@ npm start       # serve the production build
 npm run lint    # lint the codebase
 ```
 
-All 43 loops live in `data/loops.json`, served by the pages and by the API route at `/api/loops/published` — one source of truth, no duplication. Install bundles live under `public/install-bundles/`.
+All 68 loops live in `data/loops.json`, served by the pages and by the API route at `/api/loops/published` — one source of truth, no duplication. Install bundles live under `public/install-bundles/`.
 
 ## Fork this repo
 

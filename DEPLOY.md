@@ -40,10 +40,10 @@ goes in the Vercel dashboard, never in this repo.)
 Check each of these on the live URL:
 
 - [ ] Home page renders (`/` — tagline, trending loop, featured loops).
-- [ ] Browse lists all 42 loops (`/loops`).
+- [ ] Browse lists all 68 loops (`/loops`).
 - [ ] A loop detail page renders (e.g. `/loops/ship-pr-until-green` —
       goal, check command, exit condition, steps, copy-kickoff button).
-- [ ] The API returns all 42 loops: `GET /api/loops/published`
+- [ ] The API returns all 68 loops: `GET /api/loops/published`
       returns a JSON array of length 42.
 - [ ] About, Submit, Install/Fork, Privacy and Terms pages all render.
 

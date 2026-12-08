@@ -5,7 +5,7 @@
  * Usage: node scripts/verify-data.mjs [source-loops.json]
  *
  * Loads data/loops.json and asserts:
- *  1. Exactly 43 loops (42 from the source dataset plus locally authored
+ *  1. Exactly 68 loops (42 from the source dataset plus locally authored
  *     loops — see LOCAL_LOOPS), unique slugs, and every loop has slug, name,
  *     goal, check (or an explicit null with a note), exit, and max (or an
  *     explicit null with a note).
@@ -81,12 +81,39 @@ if (!data || (sourcePresent && !source)) {
   process.exit(1);
 }
 
-// --- 1. Shape: 43 loops, unique slugs, required fields present. ---
+// --- 1. Shape: 68 loops, unique slugs, required fields present. ---
 // Locally authored loops (written for this directory, not present in the
 // source dataset) are listed here so the source cross-check in section 2
 // skips them instead of failing. Add a slug here only when the loop was
 // authored locally, never to excuse a source mismatch.
-const LOCAL_LOOPS = new Set(["scan-first-install-second"]);
+const LOCAL_LOOPS = new Set([
+  "scan-first-install-second",
+  "agent-secrets-audit",
+  "background-agent-until-pr",
+  "bughunter-redteam-until-clean",
+  "codex-second-opinion",
+  "design-md-until-agent-builds-it",
+  "design-taste-gate-until-pass",
+  "eval-until-pass",
+  "firecrawl-scrape-until-markdown",
+  "gbrain-memory-sync",
+  "gstack-review-qa-ship",
+  "local-ai-until-offline",
+  "mcp-security-audit",
+  "mcp-skill-until-ship",
+  "multi-agent-race-until-best",
+  "netlify-deploy-until-live",
+  "prompt-injection-guard",
+  "proof-of-work-pr-until-ready",
+  "rea-from-scratch-rebuild",
+  "rust-agent-binary-until-green",
+  "rust-port-with-proof",
+  "scroll-motion-guard",
+  "secrets-vault-only",
+  "skill-install-until-verified",
+  "tauri-build-until-green",
+  "typescript-7-upgrade-until-green",
+]);
 if (!Array.isArray(data)) fail("dataset is not a JSON array");
 if (data.length !== 42 + LOCAL_LOOPS.size) fail(`dataset has ${data.length} loops, expected ${42 + LOCAL_LOOPS.size}`);
 
