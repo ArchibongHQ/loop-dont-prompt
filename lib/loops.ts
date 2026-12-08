@@ -62,6 +62,16 @@ export interface Loop {
 
 let cached: Loop[] | null = null;
 
+/** Loops featured on the home page. The single source for the home
+ * featured cards and the API's `featured` flag — "featured" means
+ * featured on this directory's home page. */
+export const FEATURED_SLUGS = [
+  "test-until-green",
+  "build-until-green",
+  "lint-typecheck-fix",
+  "ralph-story-executor",
+];
+
 /** Load every loop from the seed dataset (data/loops.json). */
 export function getAllLoops(): Loop[] {
   if (cached) return cached;
