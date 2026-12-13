@@ -3332,5 +3332,362 @@
       "any"
     ],
     "install_bundle_files": 0
+  },
+  {
+    "slug": "agent-pool-refill-until-done",
+    "name": "Agent Pool Refill Until Done",
+    "goal": "an approved plan keeps at least five agents working on separable slices until it is done",
+    "description": "When a plan is approved, fan separable slices out to at least five parallel agents with clear ownership. As each finishes, verify its result and immediately refill the slot with the next slice instead of idling for a new instruction.",
+    "category": "Automation",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "When a plan is approved, fan separable slices out to at least five parallel agents with clear ownership. As each finishes, verify its result and immediately refill the slot with the next slice instead of idling for a new instruction. Repeat until: every planned slice is verified done and no agent slot sat idle while approved work remained — at most 8 rounds, checked with `git status --short`.",
+    "check_command": "git status --short",
+    "exit_condition": "every planned slice is verified done and no agent slot sat idle while approved work remained",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "git status --short",
+    "max_iterations": 8,
+    "first_step": "Split the approved plan into separable slices with clear ownership and start at least five agents.",
+    "steps": [
+      {
+        "name": "Fan out",
+        "prompt": "Split the approved plan into separable slices with clear ownership and start at least five agents.",
+        "shell_check": null
+      },
+      {
+        "name": "Verify and refill",
+        "prompt": "Verify each finished slice, record the result, and start the next slice in the freed slot.",
+        "shell_check": null
+      },
+      {
+        "name": "Close out",
+        "prompt": "Confirm no slice remains and report done, running, and pending with evidence.",
+        "shell_check": "git status --short"
+      }
+    ],
+    "guardrails": [
+      "Never idle waiting for a tap when an approved plan has buildable slices.",
+      "Serialise only work that touches the same files or needs heavy shared resources."
+    ],
+    "examples": [],
+    "tags": [
+      "agents",
+      "parallel",
+      "planning"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "repo-create-browser-ssh-push",
+    "name": "Repo Create in Browser, Push via SSH",
+    "goal": "a new repository is created in the browser and all pull and push traffic goes over SSH",
+    "description": "Create repositories through the hosting site's web UI, then clone, pull, and push over SSH with an explicit per-repo key. Use API or connector writes only as a fallback when the browser or SSH route is genuinely blocked, and note the fallback.",
+    "category": "Git",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Create repositories through the hosting site's web UI, then clone, pull, and push over SSH with an explicit per-repo key. Use API or connector writes only as a fallback when the browser or SSH route is genuinely blocked, and note the fallback. Repeat until: the repository exists, SSH fetch and push succeed, and any fallback use is recorded with its reason — at most 8 rounds, checked with `git ls-remote origin HEAD`.",
+    "check_command": "git ls-remote origin HEAD",
+    "exit_condition": "the repository exists, SSH fetch and push succeed, and any fallback use is recorded with its reason",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "git ls-remote origin HEAD",
+    "max_iterations": 8,
+    "first_step": "Create the repository in the web UI with the right visibility, licence, and branch protection.",
+    "steps": [
+      {
+        "name": "Create in browser",
+        "prompt": "Create the repository in the web UI with the right visibility, licence, and branch protection.",
+        "shell_check": null
+      },
+      {
+        "name": "Wire SSH",
+        "prompt": "Add a deploy key and verify SSH fetch with the explicit key.",
+        "shell_check": "git ls-remote origin HEAD"
+      },
+      {
+        "name": "Push and PR",
+        "prompt": "Push the feature branch over SSH and open the pull request.",
+        "shell_check": "git push origin HEAD"
+      }
+    ],
+    "guardrails": [
+      "Never hand repository creation back to the user when a browser route exists.",
+      "Never stop to state a blocker; fall back and note it afterwards."
+    ],
+    "examples": [],
+    "tags": [
+      "git",
+      "ssh",
+      "github"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "ssh-failure-relay-check",
+    "name": "SSH Failure Relay Check",
+    "goal": "SSH failures are diagnosed at the proxy relay first and pushes recover",
+    "description": "When SSH or git-over-SSH fails, check the local proxy relay's health before blaming keys or the remote. A relay that answers on its port can still hold a stale upstream token; restart it, verify egress, then retry the push.",
+    "category": "Debugging",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "When SSH or git-over-SSH fails, check the local proxy relay's health before blaming keys or the remote. A relay that answers on its port can still hold a stale upstream token; restart it, verify egress, then retry the push. Repeat until: egress returns 200 and the SSH push succeeds — at most 8 rounds, checked with `curl -sI https://github.com | head -1`.",
+    "check_command": "curl -sI https://github.com | head -1",
+    "exit_condition": "egress returns 200 and the SSH push succeeds",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "curl -sI https://github.com | head -1",
+    "max_iterations": 8,
+    "first_step": "Probe the relay port and read its log for upstream refusals.",
+    "steps": [
+      {
+        "name": "Check relay",
+        "prompt": "Probe the relay port and read its log for upstream refusals.",
+        "shell_check": null
+      },
+      {
+        "name": "Restart relay",
+        "prompt": "Restart the relay and any dependent browser process, then verify egress.",
+        "shell_check": "curl -sI https://github.com | head -1"
+      },
+      {
+        "name": "Retry push",
+        "prompt": "Retry the SSH fetch or push with the explicit per-repo key.",
+        "shell_check": "git ls-remote origin HEAD"
+      }
+    ],
+    "guardrails": [
+      "A port answering is not proof the relay is healthy.",
+      "Record the proven fix, not a guessed one."
+    ],
+    "examples": [],
+    "tags": [
+      "ssh",
+      "debugging",
+      "proxy"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "lfs-checkout-fix-until-clean",
+    "name": "LFS Checkout Fix Until Clean",
+    "goal": "git worktrees check out cleanly even when git-lfs is not installed",
+    "description": "Fresh clones and worktrees fail when a repo configures git-lfs filters but git-lfs is missing. Neutralise the lfs filters through environment config on every git command so checkout, status, and commit work without staged phantom deletions.",
+    "category": "Git",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Fresh clones and worktrees fail when a repo configures git-lfs filters but git-lfs is missing. Neutralise the lfs filters through environment config on every git command so checkout, status, and commit work without staged phantom deletions. Repeat until: checkout completes and git status shows only intended changes — at most 8 rounds, checked with `git status --porcelain`.",
+    "check_command": "git status --porcelain",
+    "exit_condition": "checkout completes and git status shows only intended changes",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "git status --porcelain",
+    "max_iterations": 8,
+    "first_step": "Add a worktree and observe the filter failure and any phantom deletions.",
+    "steps": [
+      {
+        "name": "Reproduce",
+        "prompt": "Add a worktree and observe the filter failure and any phantom deletions.",
+        "shell_check": "git status --porcelain"
+      },
+      {
+        "name": "Neutralise filters",
+        "prompt": "Set filter.lfs clean and smudge to cat, process empty, required false via GIT_CONFIG environment overrides.",
+        "shell_check": null
+      },
+      {
+        "name": "Verify clean",
+        "prompt": "Re-checkout and confirm status shows only intended changes before committing.",
+        "shell_check": "git status --porcelain"
+      }
+    ],
+    "guardrails": [
+      "Never commit phantom deletions caused by a failed checkout.",
+      "Check state before retrying any step that may have half-applied."
+    ],
+    "examples": [],
+    "tags": [
+      "git",
+      "lfs",
+      "worktree"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "execution-risk-flag-until-cleared",
+    "name": "Execution-Risk Flag Until Cleared",
+    "goal": "a safety flag on fetched content is explained plainly and cleared by explicit confirmation",
+    "description": "When a system safety check flags fetched repository content as an execution risk, stop before checking out or running anything from it, explain the flag in plain language, and proceed only after explicit confirmation. Then complete the original task mechanically.",
+    "category": "Security",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "When a system safety check flags fetched repository content as an execution risk, stop before checking out or running anything from it, explain the flag in plain language, and proceed only after explicit confirmation. Then complete the original task mechanically. Repeat until: confirmation is recorded and the original task completes with verified output — at most 8 rounds, checked with `git status --short`.",
+    "check_command": "git status --short",
+    "exit_condition": "confirmation is recorded and the original task completes with verified output",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "git status --short",
+    "max_iterations": 8,
+    "first_step": "Do not check out, copy, or run flagged content. Explain what fired and why in plain words.",
+    "steps": [
+      {
+        "name": "Stop and explain",
+        "prompt": "Do not check out, copy, or run flagged content. Explain what fired and why in plain words.",
+        "shell_check": null
+      },
+      {
+        "name": "Get confirmation",
+        "prompt": "Ask for explicit go-ahead naming the exact operations to perform.",
+        "shell_check": null
+      },
+      {
+        "name": "Proceed and verify",
+        "prompt": "On confirmation, complete the task and verify the result on disk or live.",
+        "shell_check": "git status --short"
+      }
+    ],
+    "guardrails": [
+      "Never make an exception to a safety notice on your own.",
+      "Confirmation must name the operations, not be a vague yes."
+    ],
+    "examples": [],
+    "tags": [
+      "security",
+      "safety",
+      "confirmation"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "research-completeness-until-covered",
+    "name": "Research Completeness Until Covered",
+    "goal": "every answer or proposal is grounded in multi-source research with gaps named",
+    "description": "Before answering or proposing a solution, research from as many independent sources as the decision warrants, cross-check claims across at least two, cite sources, and name plainly what was not covered instead of presenting a partial sweep as complete.",
+    "category": "Planning",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Before answering or proposing a solution, research from as many independent sources as the decision warrants, cross-check claims across at least two, cite sources, and name plainly what was not covered instead of presenting a partial sweep as complete. Repeat until: sources are cited, claims cross-checked, and uncovered areas are named — at most 8 rounds, checked with `grep -c 'http' RESEARCH.md`.",
+    "check_command": "grep -c 'http' RESEARCH.md",
+    "exit_condition": "sources are cited, claims cross-checked, and uncovered areas are named",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "grep -c 'http' RESEARCH.md",
+    "max_iterations": 8,
+    "first_step": "Search multiple independent sources, including primary docs and recent releases.",
+    "steps": [
+      {
+        "name": "Sweep sources",
+        "prompt": "Search multiple independent sources, including primary docs and recent releases.",
+        "shell_check": null
+      },
+      {
+        "name": "Cross-check",
+        "prompt": "Verify key claims against a second source; flag conflicts.",
+        "shell_check": null
+      },
+      {
+        "name": "Name gaps",
+        "prompt": "List what was not covered and what would change the recommendation.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [
+      "Never assert a decision-critical fact from memory without verifying.",
+      "Depth of research matches the cost of being wrong."
+    ],
+    "examples": [],
+    "tags": [
+      "research",
+      "sources",
+      "decisions"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
+  },
+  {
+    "slug": "lesson-record-until-proven",
+    "name": "Lesson Record Until Proven",
+    "goal": "every mistake or blocker is recorded with the solution that actually worked",
+    "description": "Learn from every mistake and blocker from inception: record what happened, what worked, and the solution that actually worked — proven and verified, not guessed — in the project's instructions or memory the same day, across coding, design, and git work.",
+    "category": "Maintenance",
+    "trigger_type": "manual",
+    "trigger_config": {
+      "type": "manual"
+    },
+    "kickoff_prompt": "Learn from every mistake and blocker from inception: record what happened, what worked, and the solution that actually worked — proven and verified, not guessed — in the project's instructions or memory the same day, across coding, design, and git work. Repeat until: the lesson and its proven solution are recorded where future sessions will read them — at most 8 rounds, checked with `grep -ri 'solution that worked' . --include='*.md' | head`.",
+    "check_command": "grep -ri 'solution that worked' . --include='*.md' | head",
+    "exit_condition": "the lesson and its proven solution are recorded where future sessions will read them",
+    "exit_condition_type": "tests_pass",
+    "exit_check_command": "grep -ri 'solution that worked' . --include='*.md' | head",
+    "max_iterations": 8,
+    "first_step": "Write what broke, the evidence, and the impact while it is fresh.",
+    "steps": [
+      {
+        "name": "Capture",
+        "prompt": "Write what broke, the evidence, and the impact while it is fresh.",
+        "shell_check": null
+      },
+      {
+        "name": "Prove the fix",
+        "prompt": "Apply the fix and verify it worked before recording it as the solution.",
+        "shell_check": null
+      },
+      {
+        "name": "Record",
+        "prompt": "Save the lesson with the proven solution in durable project instructions or memory.",
+        "shell_check": null
+      }
+    ],
+    "guardrails": [
+      "A guessed fix is not a lesson; only the verified one counts.",
+      "Record as it happens, not later from memory."
+    ],
+    "examples": [],
+    "tags": [
+      "learning",
+      "memory",
+      "process"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "cursor",
+      "any"
+    ],
+    "install_bundle_files": 0
   }
 ]
