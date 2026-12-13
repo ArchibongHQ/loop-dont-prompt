@@ -20,7 +20,7 @@ fixing CI until the checks are green — at most 10 rounds, checked
 with `gh pr checks`.
 ```
 
-**Try it** — run the directory locally (Node 24, no keys or accounts needed):
+**Try it:** [browse the live catalogue](https://loop-dont-prompt-archibonghq.netlify.app/loops) — or run the directory locally (Node 24, no keys or accounts needed):
 
 ```bash
 git clone https://github.com/ArchibongHQ/loop-dont-prompt.git
