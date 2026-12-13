@@ -1,8 +1,8 @@
 # Loop, Don't Prompt
 
-A catalogue of 68 reusable agent loops — repeatable workflows instead of one-off prompts — for Claude, Codex or any coding agent.
+A catalogue of 75 reusable agent loops — repeatable workflows instead of one-off prompts — for Claude, Codex or any coding agent.
 
-**Status:** active · v0.1.0 · 68 loops, 9 with install bundles · no account, no API key, no database
+**Status:** active · v0.1.0 · 75 loops, 9 with install bundles · no account, no API key, no database
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/ArchibongHQ/loop-dont-prompt)](https://github.com/ArchibongHQ/loop-dont-prompt/releases/latest)
@@ -35,13 +35,13 @@ Then open <http://localhost:3000>, browse `/loops`, copy a kickoff, and paste it
 
 ## Contents
 
-[What It Does](#what-it-does) · [Why I Built It](#why-i-built-it) · [Workflow](#workflow) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Standard Procedure](#standard-procedure) · [Agent Skill](#agent-skill) · [Configuration, Privacy and Safety](#configuration-privacy-and-safety) · [All 68 Loops](#all-68-loops) · [Repository Map](#repository-map) · [Development](#development) · [Status and Roadmap](#status-and-roadmap) · [Contributing](#contributing) · [Licence](#licence)
+[What It Does](#what-it-does) · [Why I Built It](#why-i-built-it) · [Workflow](#workflow) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Standard Procedure](#standard-procedure) · [Agent Skill](#agent-skill) · [Configuration, Privacy and Safety](#configuration-privacy-and-safety) · [All 75 Loops](#all-75-loops) · [Repository Map](#repository-map) · [Development](#development) · [Status and Roadmap](#status-and-roadmap) · [Contributing](#contributing) · [Licence](#licence)
 
 ## What It Does
 
-- **68 loops across 15 categories** — Testing (16), Security (8), CI (6), Review (6), Quality (5), Maintenance (5), Automation (4), Performance (4), API (3), DevOps (3), Debugging (2), Git (2), Planning (2), Docs (1), Database (1). Counts verified against `data/loops.json`.
+- **75 loops across 15 categories** — Testing (16), Security (9), CI (6), Review (6), Maintenance (6), Automation (5), Quality (5), Git (4), Performance (4), API (3), Debugging (3), DevOps (3), Planning (3), Docs (1), Database (1). Counts verified against `data/loops.json`.
 - **Every loop is complete, not a teaser:** goal, copy-paste kickoff prompt, check command, exit condition, round cap, first step, steps, guardrails, and worked examples.
-- **Three trigger types:** 59 manual loops you start by pasting a kickoff, 6 interval loops that run on a timer, and 3 event loops that fire on a commit, an edit batch, or a merge.
+- **Three trigger types:** 66 manual loops you start by pasting a kickoff, 6 interval loops that run on a timer, and 3 event loops that fire on a commit, an edit batch, or a merge.
 - **9 install bundles** — hook files and scripts you drop at your project root so an event loop runs itself, with no prompt to paste.
 - **Agent deeplinks** on each loop page, so the kickoff can open straight in your agent instead of copy-paste.
 - **A JSON API and exports** over the same dataset the pages render: `/api/loops/published`, a versioned alias at `/api/v1/loops/published`, per-loop zip download at `/api/loops/<slug>/download`, and Markdown/CSV export at `/api/loops/export?format=md|csv`.
@@ -63,7 +63,7 @@ Then open <http://localhost:3000>, browse `/loops`, copy a kickoff, and paste it
 4. **No invented proof.** No usage counts, no testimonials, no metrics that cannot be traced to a record. Rejected: the usual directory furniture of copy counts and star ratings with nothing behind them.
 5. **Hook bundles for event loops.** Where a loop's trigger is an event, shipping the hook files beats asking the user to remember to paste. Rejected: manual-only loops for jobs that are inherently automatic.
 
-**Outcome.** v0.1.0 shipped with all 68 loops, 9 install bundles in the release zip, the API, and the submit flow. Honest state: working and public, no usage numbers claimed because none are tracked.
+**Outcome.** v0.1.0 shipped with all 75 loops, 9 install bundles in the release zip, the API, and the submit flow. Honest state: working and public, no usage numbers claimed because none are tracked.
 
 **What it taught / what is next.** The check command is the product — loops with a crisp, fast check get reused; loops whose check is vague do not. Next work is sharper checks and more install bundles, not more loops for their own sake.
 
@@ -128,7 +128,7 @@ A loop is plain text, so it runs in any agent that takes a prompt and runs shell
 
 | Component | What it owns |
 | --- | --- |
-| `data/loops.json` | The single source of truth: all 68 loops with goal, kickoff, check, exit condition, steps, guardrails, examples |
+| `data/loops.json` | The single source of truth: all 75 loops with goal, kickoff, check, exit condition, steps, guardrails, examples |
 | `lib/loops.ts` | Typed `Loop` model and dataset access (`getAllLoops`, `getLoopBySlug`) |
 | `lib/api-shape.ts` | Reference-compatible camelCase API fields alongside the stored snake_case keys |
 | `app/` | Next.js App Router pages: home, `/loops` browse with search/filter, `/loops/[slug]` detail, about, submit, install, privacy, terms |
@@ -136,7 +136,7 @@ A loop is plain text, so it runs in any agent that takes a prompt and runs shell
 | `components/` | Shared UI; server components by default, client components only where interaction requires it |
 | `public/install-bundles/` | Hook files for the 9 bundle loops |
 | `skills/loop-dont-prompt/` | The project skill: how to build, run, verify, and extend the site |
-| `scripts/verify-data.mjs` | Dataset gate: shape, factual-field, and prose assertions over all 68 loops |
+| `scripts/verify-data.mjs` | Dataset gate: shape, factual-field, and prose assertions over all 75 loops |
 
 **Stack, and why:** TypeScript on Node 24 (typed dataset, one language end to end) · Next.js 16 App Router with React 19 (server-rendered catalogue, API routes in the same app) · Tailwind CSS 4 (utility styling, no component-library lock-in) · ESLint flat config. No database, no accounts, no environment variables for v1 — the dataset is a file in the repo, reviewed like code.
 
@@ -161,7 +161,7 @@ npm install
 npm run dev
 ```
 
-Expected result: the site serves at <http://localhost:3000> — home page with the trending and featured loops, `/loops` listing all 68, and `/api/loops/published` returning the full dataset as JSON.
+Expected result: the site serves at <http://localhost:3000> — home page with the trending and featured loops, `/loops` listing all 75, and `/api/loops/published` returning the full dataset as JSON.
 
 Production build and lint:
 
@@ -195,16 +195,17 @@ The repo ships a project skill at [`skills/loop-dont-prompt/`](skills/loop-dont-
 - **Privacy:** no accounts, no analytics, no tracking, no usage counts. The only write path is the submit form, which opens a public GitHub issue with the loop details you typed — review it before submitting, and never paste secrets into it.
 - **Safety gates:** every loop states its guardrails, check, exit condition, and round cap up front. Loops stop at the cap instead of running forever, and irreversible actions (merge, deploy, send, spend) remain human decisions. Install bundles are plain hook files and scripts — read them before placing them at your project root, as you would any code you run.
 
-## All 68 Loops
+## All 75 Loops
 
 Every loop in the directory, with the goal it chases and the round cap that stops it. Open `/loops/<slug>` on the running site for the full kickoff, steps, guardrails, and install bundle where one exists.
 
 <details>
-<summary>Show all 68 loops</summary>
+<summary>Show all 75 loops</summary>
 
 | Loop | Goal | Max rounds |
 | --- | --- | ---: |
 | A11y Audit Until Clean | zero serious accessibility violations on changed UI | 8 |
+| Agent Pool Refill Until Done | an approved plan keeps at least five agents working on separable slices until it is done | 8 |
 | Agent Eval Until Pass | a golden-task eval suite passes at or above the set bar, with no regression | 10 |
 | Agent Secrets Audit | no raw keys in agent context, logs, or commits; short-lived scoped credentials only | 6 |
 | API Contract Until Match | API implementation matches the published contract | 10 |
@@ -226,6 +227,7 @@ Every loop in the directory, with the goal it chases and the round cap that stop
 | DESIGN.md Until Agent Builds It | an agent-built page matches the DESIGN.md design language | 8 |
 | Docs Sync After Edits | documentation matches the current code changes | 3 |
 | E2E Until Green | E2E suite passes | 10 |
+| Execution-Risk Flag Until Cleared | a safety flag on fetched content is explained plainly and cleared by explicit confirmation | 8 |
 | Firecrawl Scrape Until Markdown | a whole site is scraped, crawled, or mapped into clean Markdown | 6 |
 | Fix CI Until Green | latest CI run on this branch passes | 8 |
 | Flaky Test Triage | classify failing tests as flaky vs real and fix only real regressions | 5 |
@@ -236,6 +238,8 @@ Every loop in the directory, with the goal it chases and the round cap that stop
 | Independent Verifier Pass | build, lint, and tests pass under independent verification | 8 |
 | Investigation Script Loop | prove the root cause with a minimal repro script | 8 |
 | Knip Until Clean | knip reports no unused code or dependencies | 5 |
+| Lesson Record Until Proven | every mistake or blocker is recorded with the solution that actually worked | 8 |
+| LFS Checkout Fix Until Clean | git worktrees check out cleanly even when git-lfs is not installed | 8 |
 | Lint and Typecheck Fix | lint and typecheck are clean | 8 |
 | Local AI Until Offline | the task runs on a local model with no cloud call and no API spend | 6 |
 | loop-kit | Add an autonomous Loop Engineering triage loop to any repo. | No fixed cap |
@@ -258,6 +262,8 @@ Every loop in the directory, with the goal it chases and the round cap that stop
 | Ralph Story Executor | every story in .ralph/prd.json has passes: true | 20 |
 | REA From-Scratch Rebuild | a clean-room rebuild with no ported code, shipping both the skill and the script | 12 |
 | Reflexion Debug Loop | the failing test or repro passes | 8 |
+| Repo Create in Browser, Push via SSH | a new repository is created in the browser and all pull and push traffic goes over SSH | 8 |
+| Research Completeness Until Covered | every answer or proposal is grounded in multi-source research with gaps named | 8 |
 | Rust Agent Binary Until Green | one small, fast, single static Rust binary builds, with tests, lint, and format clean | 10 |
 | Rust Port With Proof | a hot function ported to Rust is proven equal to the original on replayed real calls | 10 |
 | Scan First, Install Second | never install an agent skill you have not scanned first | 3 |
@@ -267,6 +273,7 @@ Every loop in the directory, with the goal it chases and the round cap that stop
 | Ship PR Until Green | PR is open with all CI checks passing | 10 |
 | Skill Install Until Verified | a skill is installed only after its popularity and its security scan both pass | 3 |
 | Spec-First Ship | every requirement in spec.md is implemented and checked off | 15 |
+| SSH Failure Relay Check | SSH failures are diagnosed at the proxy relay first and pushes recover | 8 |
 | Staging Smoke Test | staging smoke checklist passes | 6 |
 | Tauri Build Until Green | a Tauri desktop app builds on macOS, Windows, and Linux | 10 |
 | Test Until Green | all tests pass | 10 |
@@ -280,7 +287,7 @@ Every loop in the directory, with the goal it chases and the round cap that stop
 ```text
 app/                  Next.js pages and API routes
 components/           Shared UI components
-data/loops.json       The 68-loop dataset (single source of truth)
+data/loops.json       The 75-loop dataset (single source of truth)
 lib/                  Typed model, API shape, download/zip helpers
 public/install-bundles/  Hook files for the 9 bundle loops
 scripts/              Dataset verification script
@@ -299,7 +306,7 @@ npm run build   # production build; must exit 0
 npm run lint    # ESLint; must be clean
 ```
 
-Dataset changes also run the verifier, which asserts all 68 loops pass shape, factual-field, and prose checks:
+Dataset changes also run the verifier, which asserts all 75 loops pass shape, factual-field, and prose checks:
 
 ```bash
 node scripts/verify-data.mjs
@@ -313,7 +320,7 @@ There is no unit-test suite in v1; the gates are the production build, the linte
 | --- | --- |
 | Version | v0.1.0 |
 | State | Active |
-| Catalogue | 68 loops, 9 install bundles, 15 categories |
+| Catalogue | 75 loops, 9 install bundles, 15 categories |
 | Latest release | [v0.1.0](https://github.com/ArchibongHQ/loop-dont-prompt/releases/tag/v0.1.0) — `loop-install-bundles-v0.1.0.zip` with all 9 bundles |
 | Accounts / usage counts | None in v1, by design |
 | Licence | MIT |
