@@ -1,20 +1,89 @@
-# loop-dont-prompt
+# Loop, Don't Prompt
 
-**Stop prompting. Start looping.**
+A catalogue of 68 reusable agent loops — repeatable workflows instead of one-off prompts — for Claude, Codex or any coding agent.
 
-A directory of self-running workflows for coding agents. Each loop packs a goal, a check command, and an exit condition into a single kickoff prompt: hand it to your agent and it keeps working — running the check, reading the result, and trying again — until the job is actually finished. No re-typing the same instruction five times. No babysitting the chat window.
+**Status:** active · v0.1.0 · 68 loops, 9 with install bundles · no account, no API key, no database
 
-Browse the loops at `/loops` on the running site, or run the site yourself — see [Run it locally](#run-it-locally).
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/ArchibongHQ/loop-dont-prompt)](https://github.com/ArchibongHQ/loop-dont-prompt/releases/latest)
 
-## A prompt asks once. A loop finishes the job.
+**Stop prompting. Start looping.** Each loop packs a goal, a check command, and an exit condition into one kickoff prompt. Hand it to your agent and it keeps working — running the check, reading the result, trying again — until the job is actually finished or the round cap is reached.
 
-### A prompt
+```text
+Loop: Ship PR Until Green
+Goal: PR is open with all CI checks passing
+Check between rounds: gh pr checks
+Exit when: all PR checks are success
+Max rounds: 10
+Kickoff: Build the change, test it locally, push, open a PR, and keep
+fixing CI until the checks are green — at most 10 rounds, checked
+with `gh pr checks`.
+```
 
-A prompt is a single instruction. You write it, the agent runs it once, and you read the result. When the tests still fail or the build still breaks, you write another prompt — and another — starting from the top each time. Everything the agent learned from the last failure lives in your head, not in the instruction.
+**Try it** — run the directory locally (Node 24, no keys or accounts needed):
 
-### A loop
+```bash
+git clone https://github.com/ArchibongHQ/loop-dont-prompt.git
+cd loop-dont-prompt
+npm install
+npm run dev
+```
 
-A loop turns the re-prompting into the agent's job. One kickoff carries the goal, the command that proves the goal is met, and the condition that ends the run. After every pass the agent runs the check and reads what it says: a failure becomes the next pass's instructions, and the loop only stops when the check passes or the round cap is reached. Between passes, feedback gates decide what happens next — the check output, the loop's guardrails, and the exit condition. You prompt once; the loop does the asking from there.
+Then open <http://localhost:3000>, browse `/loops`, copy a kickoff, and paste it into your agent. Prefer the hook files only? Download `loop-install-bundles-v0.1.0.zip` from the [latest release](https://github.com/ArchibongHQ/loop-dont-prompt/releases/latest).
+
+**Safety line:** a loop never merges, deploys, sends, or spends on its own authority — the kickoff names the check and the exit condition, and the human keeps the final call on anything irreversible. Read a loop's guardrails before you run it.
+
+## Contents
+
+[What It Does](#what-it-does) · [Why I Built It](#why-i-built-it) · [Workflow](#workflow) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Standard Procedure](#standard-procedure) · [Agent Skill](#agent-skill) · [Configuration, Privacy and Safety](#configuration-privacy-and-safety) · [All 68 Loops](#all-68-loops) · [Repository Map](#repository-map) · [Development](#development) · [Status and Roadmap](#status-and-roadmap) · [Contributing](#contributing) · [Licence](#licence)
+
+## What It Does
+
+- **68 loops across 15 categories** — Testing (16), Security (8), CI (6), Review (6), Quality (5), Maintenance (5), Automation (4), Performance (4), API (3), DevOps (3), Debugging (2), Git (2), Planning (2), Docs (1), Database (1). Counts verified against `data/loops.json`.
+- **Every loop is complete, not a teaser:** goal, copy-paste kickoff prompt, check command, exit condition, round cap, first step, steps, guardrails, and worked examples.
+- **Three trigger types:** 59 manual loops you start by pasting a kickoff, 6 interval loops that run on a timer, and 3 event loops that fire on a commit, an edit batch, or a merge.
+- **9 install bundles** — hook files and scripts you drop at your project root so an event loop runs itself, with no prompt to paste.
+- **Agent deeplinks** on each loop page, so the kickoff can open straight in your agent instead of copy-paste.
+- **A JSON API and exports** over the same dataset the pages render: `/api/loops/published`, a versioned alias at `/api/v1/loops/published`, per-loop zip download at `/api/loops/<slug>/download`, and Markdown/CSV export at `/api/loops/export?format=md|csv`.
+- **A submit form** (`/submit`) that opens a pre-filled GitHub issue for a new loop. Every submission is reviewed before it is published; nothing goes live unreviewed.
+
+**What it deliberately does not do:** it does not run your agent for you, host your code, store your data, or track usage. There are no accounts in v1 and no copy counts — the directory starts with no usage numbers rather than invented ones. If you want a hosted agent runtime, this is not it; if you want proven workflow shapes to hand to the agent you already use, it is.
+
+**Who it is for:** anyone who re-prompts a coding agent through the same fix-test-fix cycle and wants the re-prompting to become the agent's job, with a check command — not optimism — deciding when it is done.
+
+## Why I Built It
+
+**Problem.** A prompt is a single instruction. The agent runs it once, the tests still fail, and you write another prompt — and another. Everything learned from the last failure lives in your head, not in the instruction. The human becomes the loop.
+
+**Decisions.**
+
+1. **Goal + check + exit condition, every time.** A loop without a machine-checkable exit is just a longer prompt. The check command's output becomes the next pass's instructions, and the round cap guarantees the loop stops. Rejected: free-form "keep going until it works" prompts, which have no honest stopping rule.
+2. **One dataset, many surfaces.** Pages, API, exports, and downloads all read `data/loops.json`, so they can never drift apart. Rejected: hand-written pages per loop, which rot the moment a loop changes.
+3. **Plain text over a runtime.** A loop is text any agent that takes a prompt and runs shell commands can execute. Rejected: a proprietary runner or plugin format that locks the catalogue to one vendor.
+4. **No invented proof.** No usage counts, no testimonials, no metrics that cannot be traced to a record. Rejected: the usual directory furniture of copy counts and star ratings with nothing behind them.
+5. **Hook bundles for event loops.** Where a loop's trigger is an event, shipping the hook files beats asking the user to remember to paste. Rejected: manual-only loops for jobs that are inherently automatic.
+
+**Outcome.** v0.1.0 shipped with all 68 loops, 9 install bundles in the release zip, the API, and the submit flow. Honest state: working and public, no usage numbers claimed because none are tracked.
+
+**What it taught / what is next.** The check command is the product — loops with a crisp, fast check get reused; loops whose check is vague do not. Next work is sharper checks and more install bundles, not more loops for their own sake.
+
+## Workflow
+
+```mermaid
+flowchart LR
+  A[Browse the catalogue] --> B[Copy kickoff or open deeplink]
+  B --> C[Paste into your agent]
+  C --> D[Agent runs a pass]
+  D --> E[Run the check command]
+  E -->|fails: output becomes next pass| D
+  E -->|passes, or round cap reached| F[Loop stops: report result]
+  G[Install bundle at project root] --> H[Event fires: commit, edit, merge]
+  H --> D
+```
+
+Text equivalent: browse, copy the kickoff (or install the bundle for an event loop), the agent works in passes, each pass ends by running the check, failures feed the next pass, and the loop stops only when the exit condition passes or the round cap is reached. The human gate sits at the end: merging, deploying, sending, or spending stays a human decision unless the loop's guardrails explicitly say otherwise — and you should read those guardrails first.
+
+### A prompt asks once. A loop finishes the job.
 
 | | A prompt | A loop |
 | --- | --- | --- |
@@ -23,75 +92,21 @@ A loop turns the re-prompting into the agent's job. One kickoff carries the goal
 | When it fails | You write a new prompt | The check output becomes the next pass |
 | When it stops | When you give up | When the exit condition passes, or the round cap is reached |
 
-## Trending loop: Ship PR Until Green
+### Start here: Ship PR Until Green
 
-The loop people reach for first. It takes a change from a branch all the way to a mergeable pull request: build it, test it on your machine, push it, open the PR, and keep fixing whatever CI flags until every check is green.
+The loop to try first. It takes a change from a branch to a mergeable pull request: build it, test it locally, push it, open the PR, and keep fixing whatever CI flags until every check is green. Goal: PR open with all CI checks passing · check: `gh pr checks` · exit: all PR checks are success · max 10 rounds. Copy its kickoff from `/loops/ship-pr-until-green` on the running site.
 
-- **Goal:** PR is open with all CI checks passing
-- **Max rounds:** 10
-- **Between rounds, run:** `gh pr checks`
-- **Exit when:** all PR checks are success
-- **First step:** build the change on a branch, test it locally, push, and open the pull request — then work through the CI failures one by one until the run is green.
+### Featured loops
 
-To start it, copy its kickoff prompt from the loop page at `/loops/ship-pr-until-green` and paste it into your agent. The kickoff carries the goal, the check, and the exit condition, so the agent knows when it is done without you telling it again.
+- **Pre-Commit Guard** — blocks a commit while tests are red; fires on the commit event, install bundle included (3 files). Check: `npm test`.
+- **Independent Verifier Pass** — build, lint, and tests re-run as a verifier that trusts only command output, never an earlier claim. Max 8 rounds.
+- **Post-Edit Test Guard** — after each batch of edits, only the related tests run, and you do not move on until they pass; install bundle included (3 files).
+- **Deploy Verification Loop** — hits health and smoke endpoints the way a user would; a failure means reading deploy logs and fixing or escalating. Max 8 rounds.
+- **CI Failure Watcher** — watches the latest CI run, reads the logs on red, fixes the root cause, verifies locally, pushes again; install bundle included (2 files). Max 12 rounds.
 
-## Featured loops
+### Install bundles: loops that run themselves
 
-Each of these ships with a copy-paste kickoff: open the loop page, copy the prompt, paste it into your agent. The kickoff always includes the goal, the check command, and the exit condition.
-
-### Pre-Commit Guard
-
-Stops a commit from landing while the tests are red. It fires on the commit event, so there is nothing to paste — install its hook files at your project root and it runs before every commit.
-
-- **Goal:** block git commits when tests are failing.
-- **Between rounds, run:** `npm test`
-- **Exit when:** tests exit 0 before each commit.
-- **Rounds:** no fixed cap — it fires on every commit.
-- **Install bundle:** yes, hook files included.
-
-### Independent Verifier Pass
-
-A second pair of eyes on your own work. The agent re-runs the build, the linter, and the tests as a verifier and trusts only what the commands print — never an earlier claim that things pass.
-
-- **Goal:** build, lint, and tests pass under independent verification
-- **Max rounds:** 8
-- **Between rounds, run:** `npm run build && npm run lint && npm test`
-- **Exit when:** all verifier commands exit 0
-- **First step:** run the build, the linter, and the tests as a verifier, and believe the command output, not the last thing anyone said.
-
-### Post-Edit Test Guard
-
-Keeps a batch of edits honest. After you change files, it runs only the tests related to those files, and you do not move on to the next change until they pass.
-
-- **Goal:** after each batch of file edits, related tests must pass before continuing.
-- **Between rounds, run:** `npm test -- --findRelatedTests <edited files>`
-- **Exit when:** related tests exit 0.
-- **Rounds:** no fixed cap — it fires after every batch of edits.
-- **Install bundle:** yes, hook files included.
-
-### Deploy Verification Loop
-
-Checks a deploy the way a user would: hit the health and smoke endpoints, and if any of them fail, go read the deploy logs and fix or escalate.
-
-- **Goal:** all post-deploy health and smoke endpoints return success.
-- **Max rounds:** 8
-- **Between rounds, run:** `curl -fsS <your-health-url>`
-- **Exit when:** every configured endpoint succeeds.
-- **First step:** call the health and smoke URLs; a failure means inspecting the deploy logs and fixing the cause or escalating it.
-
-### CI Failure Watcher
-
-Watches the latest CI run on your branch. When it goes red, the loop reads the logs, fixes the root cause, verifies the fix locally, and pushes again.
-
-- **Goal:** latest CI run on this branch is green.
-- **Max rounds:** 12
-- **Between rounds, run:** `gh run list --branch $(git branch --show-current) --limit 1`
-- **Exit when:** latest run conclusion is success.
-- **First step:** look at the CI status; on a failure, read the logs, fix the root cause, verify it on your machine, and push if needed.
-
-## Install bundles: loops that run themselves
-
-Nine of the 68 loops ship install bundles — hook configuration files plus scripts you drop at your project root so the loop runs when its event fires, with no prompt to paste at all. A commit hook fires on every commit, an edit hook after every batch of edits, a merge hook after every merge.
+Nine loops ship install bundles. Download a bundle from the loop's detail page (or all nine from the [v0.1.0 release](https://github.com/ArchibongHQ/loop-dont-prompt/releases/tag/v0.1.0)), place the files at your project root where your agent reads its hooks, and restart the agent.
 
 | Loop | Bundle files |
 | --- | ---: |
@@ -105,30 +120,87 @@ Nine of the 68 loops ship install bundles — hook configuration files plus scri
 | Spec-First Ship | 1 |
 | Test Until Green | 1 |
 
-Download a bundle from the loop's detail page, place the files at your project root where your agent reads its hooks, and restart the agent so it picks them up. From then on the loop runs on its own, every time its event fires.
+### Works with your agent
 
-## Works with your agent
+A loop is plain text, so it runs in any agent that takes a prompt and runs shell commands — Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or any coding agent with the same two abilities. Per-loop compatibility is recorded in the dataset (`compatible_agents`); the catalogue as a whole is agent-agnostic by design.
 
-A loop is plain text — a goal, a check, and an exit condition — so it runs the same way in any agent that takes a prompt and runs shell commands:
+## Architecture
 
-- Claude Code
-- Cursor
-- Codex
-- Gemini CLI
-- OpenCode
+| Component | What it owns |
+| --- | --- |
+| `data/loops.json` | The single source of truth: all 68 loops with goal, kickoff, check, exit condition, steps, guardrails, examples |
+| `lib/loops.ts` | Typed `Loop` model and dataset access (`getAllLoops`, `getLoopBySlug`) |
+| `lib/api-shape.ts` | Reference-compatible camelCase API fields alongside the stored snake_case keys |
+| `app/` | Next.js App Router pages: home, `/loops` browse with search/filter, `/loops/[slug]` detail, about, submit, install, privacy, terms |
+| `app/api/` | Published-loops API, versioned alias, per-loop zip download, Markdown/CSV export |
+| `components/` | Shared UI; server components by default, client components only where interaction requires it |
+| `public/install-bundles/` | Hook files for the 9 bundle loops |
+| `skills/loop-dont-prompt/` | The project skill: how to build, run, verify, and extend the site |
+| `scripts/verify-data.mjs` | Dataset gate: shape, factual-field, and prose assertions over all 68 loops |
 
-Each loop page also offers agent deeplinks that open the kickoff straight in your agent, so you can skip the copy-paste step entirely.
+**Stack, and why:** TypeScript on Node 24 (typed dataset, one language end to end) · Next.js 16 App Router with React 19 (server-rendered catalogue, API routes in the same app) · Tailwind CSS 4 (utility styling, no component-library lock-in) · ESLint flat config. No database, no accounts, no environment variables for v1 — the dataset is a file in the repo, reviewed like code.
 
-## How it works
+**Data flow:** `data/loops.json` is read at build/request time by the pages and the API; nothing a visitor does writes back except the submit form, which opens a GitHub issue in this repo. No analytics, no tracking, no third-party calls from the site.
 
-1. **Browse.** Find a loop for the job in front of you: testing, building, linting, or shipping a pull request.
-2. **Copy the kickoff — or use a deeplink.** The kickoff prompt carries the goal, the check, and the exit condition in one paste; a deeplink opens it directly in your agent instead.
-3. **Paste it into your agent.** The agent starts the first pass and keeps going from there. You watch the check, not the chat.
-4. **Install the files for hook loops.** Some loops run on an event — a commit, an edit, a merge — instead of by hand. Install their bundle files at your project root and restart your agent so it picks them up.
+**Principles the build enforces:**
 
-## All 68 loops
+- **Check or it did not happen** — every loop carries a check command and exit condition; the dataset verifier fails loops that lack them without a stated reason.
+- **Never weaken the check to pass it** — guardrails in each loop say so, and the round cap stops runaway runs.
+- **No invented numbers** — counts start at zero and stay unclaimed until a record exists.
+- **Clean-room copy** — descriptive prose is written for this catalogue; factual fields (slug, goal, check, exit) are exact.
+- **GitHub holds code only** — no GitHub Pages, no deploy workflow in this repo; deployment is a separate, owner-chosen step (see [DEPLOY.md](DEPLOY.md)).
 
-Every loop in the directory, with the goal it chases and the round cap that stops it. Open any loop's detail page at `/loops/<slug>` on the running site for its full kickoff prompt, steps, guardrails, and install bundle where one exists.
+## Quick Start
+
+Prerequisites: Node 24 and npm. No account, API key, or environment variable is needed, and nothing in setup costs money.
+
+```bash
+git clone https://github.com/ArchibongHQ/loop-dont-prompt.git
+cd loop-dont-prompt
+npm install
+npm run dev
+```
+
+Expected result: the site serves at <http://localhost:3000> — home page with the trending and featured loops, `/loops` listing all 68, and `/api/loops/published` returning the full dataset as JSON.
+
+Production build and lint:
+
+```bash
+npm run build   # production build; must exit 0
+npm run lint    # ESLint; must be clean
+npm start       # serve the production build
+```
+
+**First failure you are likely to hit:** port 3000 already in use — stop the other process or run `npm run dev -- --port 3001` and open that port instead. If `npm install` cannot reach the registry, check your network/proxy settings first; the app itself needs no network at runtime.
+
+## Standard Procedure
+
+1. **Pick the loop for the job in front of you** — testing, CI, review, security, shipping. Browse by category or search on `/loops`.
+2. **Read the guardrails and the check** before running anything. If the check command does not exist in your project yet, that is the first thing to fix — a loop is only as honest as its check.
+3. **Copy the kickoff** (or open the deeplink) and paste it into your agent in the project the loop should work on.
+4. **Watch the check, not the chat.** Each round ends with the check output; the loop stops on exit condition or round cap and reports.
+5. **Make the final call yourself** on merge, deploy, send, or spend.
+6. **For event loops,** install the bundle once (files at project root, restart the agent) and the loop fires on its event from then on.
+
+Worked example: your PR is red. Open **CI Failure Watcher**, copy the kickoff into your agent on that branch, and it reads the failing run's logs, fixes the root cause, verifies locally, and pushes — up to 12 rounds, stopping when the latest run is green.
+
+## Agent Skill
+
+The repo ships a project skill at [`skills/loop-dont-prompt/`](skills/loop-dont-prompt/) (`SKILL.md` + `skill.yaml`). It teaches an agent how to build, run, verify, and extend this site: dataset shape, the verify script, how to add a loop, and the standing rules (clean-room copy, no invented numbers, branch-and-PR workflow). Point Claude, Codex or any coding agent that loads skills at that folder when working on this repo. There is no MCP server in this repo; the JSON API above is the machine-readable surface.
+
+## Configuration, Privacy and Safety
+
+- **Configuration:** none required. No environment variables, no config file, no database for v1. Deployment notes live in [DEPLOY.md](DEPLOY.md).
+- **Secrets:** the site holds none and needs none. Loops that touch credentials (for example the secrets-audit loops) instruct the agent to keep keys in a secure store, never in the repo, chat, or logs.
+- **Privacy:** no accounts, no analytics, no tracking, no usage counts. The only write path is the submit form, which opens a public GitHub issue with the loop details you typed — review it before submitting, and never paste secrets into it.
+- **Safety gates:** every loop states its guardrails, check, exit condition, and round cap up front. Loops stop at the cap instead of running forever, and irreversible actions (merge, deploy, send, spend) remain human decisions. Install bundles are plain hook files and scripts — read them before placing them at your project root, as you would any code you run.
+
+## All 68 Loops
+
+Every loop in the directory, with the goal it chases and the round cap that stops it. Open `/loops/<slug>` on the running site for the full kickoff, steps, guardrails, and install bundle where one exists.
+
+<details>
+<summary>Show all 68 loops</summary>
 
 | Loop | Goal | Max rounds |
 | --- | --- | ---: |
@@ -201,49 +273,67 @@ Every loop in the directory, with the goal it chases and the round cap that stop
 | TypeScript 7 Upgrade Until Green | TypeScript 7 builds and typechecks the repo, faster, with zero new errors | 8 |
 | Visual Regression Until Match | visual regression suite passes with intentional UI only | 6 |
 
-## Run it locally
+</details>
 
-This site is a Next.js app. No accounts, no environment variables, and no database are needed to run it.
+## Repository Map
+
+```text
+app/                  Next.js pages and API routes
+components/           Shared UI components
+data/loops.json       The 68-loop dataset (single source of truth)
+lib/                  Typed model, API shape, download/zip helpers
+public/install-bundles/  Hook files for the 9 bundle loops
+scripts/              Dataset verification script
+skills/               Project skill for coding agents
+AGENTS.md             Project operating rules
+DEPLOY.md             Deployment notes (owner's call; not GitHub Pages)
+LICENSE               MIT licence
+```
+
+## Development
 
 ```bash
-git clone https://github.com/ArchibongHQ/loop-dont-prompt.git
-cd loop-dont-prompt
 npm install
-npm run dev
+npm run dev     # dev server on http://localhost:3000
+npm run build   # production build; must exit 0
+npm run lint    # ESLint; must be clean
 ```
 
-The site runs at <http://localhost:3000>. Other commands:
+Dataset changes also run the verifier, which asserts all 68 loops pass shape, factual-field, and prose checks:
 
 ```bash
-npm run build   # production build
-npm start       # serve the production build
-npm run lint    # lint the codebase
+node scripts/verify-data.mjs
 ```
 
-All 68 loops live in `data/loops.json`, served by the pages and by the API route at `/api/loops/published` — one source of truth, no duplication. Install bundles live under `public/install-bundles/`.
+There is no unit-test suite in v1; the gates are the production build, the linter, and the dataset verifier, and a change is not done until all three pass. Work on a descriptive branch off `main` (`feat/`, `fix/`, `docs/`), keep commits small and atomic in Conventional Commits form, and open a pull request against `main`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The API returns each loop with reference-compatible camelCase fields (`title`, `kickoffPrompt`, `triggerType`, `exitCondition`, `installBundle`, `featured`, `version`) alongside the stored snake_case keys, so existing consumers keep working. `installBundle` is present for every loop, with a per-loop zip download at `/api/loops/<slug>/download` (README + kickoff, plus install files when the loop ships any). A versioned alias lives at `/api/v1/loops/published`, and the whole dataset exports as Markdown or CSV at `/api/loops/export?format=md|csv`. No usage counts are returned — none are tracked, and none are invented.
+## Status and Roadmap
 
-## Fork this repo
+| Item | State |
+| --- | --- |
+| Version | v0.1.0 |
+| State | Active |
+| Catalogue | 68 loops, 9 install bundles, 15 categories |
+| Latest release | [v0.1.0](https://github.com/ArchibongHQ/loop-dont-prompt/releases/tag/v0.1.0) — `loop-install-bundles-v0.1.0.zip` with all 9 bundles |
+| Accounts / usage counts | None in v1, by design |
+| Licence | MIT |
 
-This site is open source. Fork it, run it locally, and make it yours.
-
-1. **Fork** the repo on GitHub: <https://github.com/ArchibongHQ/loop-dont-prompt/fork>
-2. **Clone your fork** and run it with the commands above.
-3. **Work on a branch off `main`**, keep commits small and atomic, and open a pull request against `main` when you are ready to send changes back.
+Roadmap intentions, not promises: sharper check commands, more install bundles for event-shaped loops, and reviewed community submissions growing the catalogue. No dates are promised.
 
 ## Contributing
 
-- **New loops:** use the Submit form on the site (`/submit`) — it opens a pre-filled GitHub issue with the loop details. Every submission is reviewed before it is published; nothing goes live unreviewed.
-- **Code and copy fixes:** branch off `main`, keep the change focused, and open a pull request.
-- **No accounts in v1:** browsing, copying kickoffs, and submitting a loop all work without signing in. Accounts are a later phase, not this one.
+- **New loops:** use the submit form on the site (`/submit`) — it opens a pre-filled GitHub issue. Every submission is reviewed before publishing.
+- **Code and copy fixes:** branch off `main`, keep the change focused, run build + lint + dataset verifier, and open a pull request. Full guidance in [CONTRIBUTING.md](CONTRIBUTING.md); security reports go through [SECURITY.md](SECURITY.md).
+- **Fork it:** <https://github.com/ArchibongHQ/loop-dont-prompt/fork> — clone your fork and run it with the Quick Start commands.
 
-Usage counts are not shown in v1: the directory starts with no copy counts rather than invented ones.
+## Legal
 
-## Maintainer
-
-Peter Archibong ([ArchibongHQ](https://github.com/ArchibongHQ))
+Loop names that mention third-party tools describe workflows for those tools; this project is not affiliated with or endorsed by them. You are responsible for respecting the terms of any service a loop interacts with, and for reviewing any loop — kickoff, check, and bundle files — before running it in your own projects.
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT — you may use, copy, modify, and distribute this software, including commercially, provided the copyright and permission notices are kept. Full text in [LICENSE](LICENSE).
+
+Maintained by Peter Archibong (ArchibongHQ) — [github.com/ArchibongHQ](https://github.com/ArchibongHQ).
+
+If this saved you time, a star helps others find it.
