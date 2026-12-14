@@ -1,6 +1,6 @@
 # Loop, Don't Prompt
 
-A catalogue of 75 reusable agent loops — repeatable workflows instead of one-off prompts — for Claude, Codex or any coding agent.
+**Loop, Don't Prompt is a catalogue of reusable agent loops to help people using Claude, Codex or another coding agent finish repeatable work without rewriting the same prompt with a goal, a check command and an exit condition packed into each loop.**
 
 **Status:** active · v0.1.0 · 75 loops, 9 with install bundles · no account, no API key, no database
 
