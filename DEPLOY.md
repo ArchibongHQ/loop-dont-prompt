@@ -1,7 +1,7 @@
-# Deploy — Loop, Don't Prompt
+# Deploy: Loop, Don't Prompt
 
 How to deploy this site to Vercel. The repo is deploy-ready; the actual
-deploy is the owner's call, later — this document only makes the repo
+deploy is the owner's call, later, this document only makes the repo
 ready for it.
 
 ## Environment variables
@@ -14,10 +14,10 @@ goes in the Vercel dashboard, never in this repo.)
 
 ## Prerequisites
 
-- A Vercel account (sign up at vercel.com — free Hobby plan is enough
+- A Vercel account (sign up at vercel.com, free Hobby plan is enough
   for v1).
 - This repo on GitHub as `loop-dont-prompt` (public). GitHub holds the
-  code only — there is no deploy workflow and no GitHub Pages in this
+  code only, there is no deploy workflow and no GitHub Pages in this
   repo; Vercel is the deployment target.
 - The repo's `main` branch builds cleanly (`npm run build` exits 0,
   `npm run lint` clean).
@@ -33,15 +33,15 @@ goes in the Vercel dashboard, never in this repo.)
 4. Environment variables: none (see above).
 5. Click **Deploy**. The first deploy builds `main` and gives the site a
    `*.vercel.app` URL. Add a custom domain later from the Vercel
-   dashboard if wanted — nothing in the repo needs to change for that.
+   dashboard if wanted, nothing in the repo needs to change for that.
 
 ## Verify after deploy
 
 Check each of these on the live URL:
 
-- [ ] Home page renders (`/` — tagline, trending loop, featured loops).
+- [ ] Home page renders (`/`, tagline, trending loop, featured loops).
 - [ ] Browse lists all 68 loops (`/loops`).
-- [ ] A loop detail page renders (e.g. `/loops/ship-pr-until-green` —
+- [ ] A loop detail page renders (e.g. `/loops/ship-pr-until-green`
       goal, check command, exit condition, steps, copy-kickoff button).
 - [ ] The API returns all 68 loops: `GET /api/loops/published`
       returns a JSON array of length 68.
@@ -62,5 +62,5 @@ npx vercel build  # Vercel's own build check; must exit 0
 ## Redeploys
 
 Vercel redeploys automatically on every push to `main`. Preview
-deployments are created for pull requests automatically — no extra
+deployments are created for pull requests automatically, no extra
 setup in this repo.

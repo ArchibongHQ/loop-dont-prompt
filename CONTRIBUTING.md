@@ -4,7 +4,7 @@ Thanks for helping improve Loop, Don't Prompt.
 
 ## Suggest a loop
 
-Use the submit form on the site (`/submit`) — it opens a pre-filled GitHub issue with the loop details. A good loop has a goal, a check command that proves the goal, an exit condition, a round cap, and guardrails. Every submission is reviewed before it is published; nothing goes live unreviewed.
+Use the submit form on the site (`/submit`): it opens a pre-filled GitHub issue with the loop details. A good loop has a goal, a check command that proves the goal, an exit condition, a round cap, and guardrails. Every submission is reviewed before it is published; nothing goes live unreviewed.
 
 ## Fix code or copy
 

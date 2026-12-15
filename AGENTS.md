@@ -1,11 +1,11 @@
-# AGENTS.md — Loop, Don't Prompt
+# AGENTS.md: Loop, Don't Prompt
 
 > How to operate in this project. Detail lives in skills and docs, not
 > here. This file is the project's own instructions; the cross-project
 > rules live in the assistant's root AGENTS.md.
 
 ## Project overview
-A public directory of agent loops — reusable, goal-driven workflows that
+A public directory of agent loops, reusable, goal-driven workflows that
 run a check command until an exit condition passes, instead of
 re-prompting. Next.js site with a local loop dataset and a matching API
 route; the full loop catalogue, pages, and README rewrite land in later
@@ -28,7 +28,7 @@ slices.
   shared UI under `components/`; install bundles under
   `public/install-bundles/`.
 - API route `app/api/loops/published/route.ts` serves the same dataset
-  the pages render — one source of truth, no duplication.
+  the pages render, one source of truth, no duplication.
 - Server components by default; client components only where
   interactivity (search/filter, copy button) requires it.
 - Copy is rewritten, never copied verbatim from any source site; counts
@@ -43,7 +43,7 @@ slices.
   `export https_proxy=http://127.0.0.1:18080 http_proxy=http://127.0.0.1:18080`
   (same for the uppercase vars) before npm commands.
 
-## Workflow — branches, commits, PRs
+## Workflow: branches, commits, PRs
 - Never commit directly to `main`. Every feature or fix gets a descriptive
   branch off `main` (`feat/`, `fix/`, `docs/`, `refactor/`).
 - Small, atomic commits, one logical unit each, in Conventional Commits
@@ -53,19 +53,19 @@ slices.
 - Commits are signed; git identity matches the GitHub account
   (Peter Archibong / effile2010@gmail.com).
 
-## Strict guidelines — Do Not Do
+## Strict guidelines: Do Not Do
 - NEVER put a credential, token, password or cookie in chat, a file, a log
   or code. Credentials live in the Secure Vault / connector flow only.
 - NEVER mention the assistant by name in anything pushed to a public repo
-  — docs, code, comments, fixtures, help text or descriptions. Use
+  docs, code, comments, fixtures, help text or descriptions. Use
   agent-neutral wording.
 - NEVER mention the source site's author, or credit the site to its
-  original domain, anywhere in this repo — not in the README, About
+  original domain, anywhere in this repo, not in the README, About
   page, code, docs, or commit messages. The loops are presented as
   Peter Archibong's own build.
 - NEVER deploy to GitHub. GitHub holds code only; the artifact runs
   elsewhere. No Pages, no deploy workflow.
-- NEVER reference another project — no examples, components, rules or
+- NEVER reference another project, no examples, components, rules or
   mentions derived from another project's work.
 - NEVER name "Peter" or "Defter Technologies" anywhere except the owner,
   named as **Peter Archibong (ArchibongHQ)** in exactly the owner spots:
@@ -84,16 +84,16 @@ slices.
 
 ## Loops
 - Every coding task runs as a named loop from the shared catalogue,
-  `~/workspace/templates/loops-catalogue.md` — goal, check command,
+  `~/workspace/templates/loops-catalogue.md`: goal, check command,
   max iterations, exit condition.
 - Doctrine: act, run the check, read the output, repeat until the exit
   condition passes or the max is reached; never weaken the check to
   pass it; if it does not converge, stop and report the failing output.
   Global ceiling: 20 iterations.
 - This project's loops:
-  - Build Until Green — `npm run build`, exit `0`, max 10
-  - Lint and Typecheck Fix — `npm run lint`, exit `0`, max 8
-  - Scaffold Smoke Check — `npm run build && npm run lint`, exit `0`,
+  - Build Until Green: `npm run build`, exit `0`, max 10
+  - Lint and Typecheck Fix, `npm run lint`, exit `0`, max 8
+  - Scaffold Smoke Check: `npm run build && npm run lint`, exit `0`,
     max 3 (run before finishing a scaffold slice)
 - Trigger forms: manual loops start in the task brief; event loops run
   at commit/merge time (Pre-Commit, Post-Edit, Post-Merge guards);
@@ -102,10 +102,10 @@ slices.
 - Loops apply to code changes only, not to scheduled data runs.
 
 ## File layout
-- `app/` — App Router pages and the API route
+- `app/`: App Router pages and the API route
   (`app/api/loops/published/route.ts`).
-- `data/loops.json` — the loop dataset (phase 2).
-- `public/install-bundles/` — install-bundle files (phase 2).
-- `components/` — shared UI. `lib/` — typed model and helpers.
-- `skills/loop-dont-prompt/` — the project skill (phase 5).
-- `AGENTS.md`, `README.md`, `LICENSE`, `.gitignore` — repo hygiene.
+- `data/loops.json`: the loop dataset (phase 2).
+- `public/install-bundles/`: install-bundle files (phase 2).
+- `components/`: shared UI. `lib/`: typed model and helpers.
+- `skills/loop-dont-prompt/`: the project skill (phase 5).
+- `AGENTS.md`, `README.md`, `LICENSE`, `.gitignore`: repo hygiene.
